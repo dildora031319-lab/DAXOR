@@ -1398,6 +1398,7 @@
 
             const report = [
                 `📘 A1 USTOZ ISH MAYDONI — ${d}-DARS HISOBOTI`,
+                `• O'quvchi: ${currentUser ? currentUser.name + ' ' + currentUser.surname : ''}`,
                 `• Mavzu: ${lesson.title}`,
                 `• Kunlik 3 savollik tekshiruv: ${q3 !== undefined ? `${q3}/3` : 'Hali ishlanmagan'}`,
                 `• Bugungi so'zlar: 🟢 Yashil (Yodlandi): ${greenDay}/${dayWords.length} | 🟡 Sariq (Takrorlashda): ${yellowDay}/${dayWords.length}`,
@@ -1430,5 +1431,45 @@
             updateHeaderCounts();
         });
     </script>
+<div id="login-box" class="fixed inset-0 z-[60] bg-paper flex items-center justify-center p-4">
+<form id="login-form" class="bg-surface border border-borderwarm rounded-3xl w-full max-w-sm p-6 space-y-3">
+<h2 class="font-serif text-2xl font-bold text-ink">Kirish</h2>
+<input id="l-name" required minlength="2" maxlength="40" placeholder="Ism" class="w-full bg-paper border border-borderwarm rounded-xl px-3 py-2.5 text-sm">
+<input id="l-surname" required minlength="2" maxlength="40" placeholder="Familiya" class="w-full bg-paper border border-borderwarm rounded-xl px-3 py-2.5 text-sm">
+<input id="l-phone" required type="tel" placeholder="+998 90 123 45 67" class="w-full bg-paper border border-borderwarm rounded-xl px-3 py-2.5 text-sm">
+<p class="text-xs text-muted">Ism, familiya va raqamingiz kurs ustoziga yuboriladi.</p>
+<p id="l-msg" class="text-xs font-bold text-terracotta"></p>
+<button id="l-btn" class="w-full py-2.5 rounded-xl bg-terracotta text-white text-sm font-bold">Kirish</button>
+</form></div>
+<script>
+// Google Apps Script "Web app" havolasini shu yerga qo'ying
+const LOGIN_URL = 'https://script.google.com/macros/s/AKfycbxlcUuY7RdNZjBV_Sr2QLJYRr_ssCijzsGxuAjYGRvaA7dsv2p5f_vp7Yk7Ti1Q8O8l/exec';
+const USER_KEY = 'a1_user';
+let currentUser = null;
+try { currentUser = JSON.parse(localStorage.getItem(USER_KEY)); } catch (e) {}
+const loginBox = document.getElementById('login-box');
+if (currentUser) loginBox.classList.add('hidden');
+document.getElementById('login-form').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const val = id => document.getElementById(id).value.trim();
+    const msg = document.getElementById('l-msg'), btn = document.getElementById('l-btn');
+    const user = { name: val('l-name'), surname: val('l-surname'), phone: val('l-phone').replace(/\D/g, '') };
+    if (user.phone.length === 9) user.phone = '998' + user.phone;
+    if (!/^998\d{9}$/.test(user.phone)) { msg.textContent = "Raqamni to'liq yozing."; return; }
+    btn.disabled = true; msg.textContent = 'Tekshirilmoqda...';
+    try {
+        if (LOGIN_URL) {
+            const res = await (await fetch(LOGIN_URL, { method: 'POST', body: JSON.stringify(user) })).json();
+            if (!res.ok) { msg.textContent = res.message; btn.disabled = false; return; }
+        }
+        currentUser = user;
+        try { localStorage.setItem(USER_KEY, JSON.stringify(user)); } catch (e) {}
+        loginBox.classList.add('hidden');
+    } catch (e) {
+        msg.textContent = "Ulanib bo'lmadi. Internetni tekshirib, qayta urining.";
+        btn.disabled = false;
+    }
+});
+</script>
 </body>
 </html>
