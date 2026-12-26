@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A1 Ustoz Ish Maydoni — Claude Minimalist English Mentor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Newsreader', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        paper: '#FAF9F5',
+                        surface: '#FFFFFF',
+                        subtle: '#F3F1EA',
+                        borderwarm: '#E5E2D9',
+                        ink: '#1A1915',
+                        muted: '#6B675E',
+                        terracotta: {
+                            DEFAULT: '#D97757',
+                            hover: '#C46444',
+                            soft: '#FDF2EE',
+                            border: '#F3D2C6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF9F5;
+            color: #1A1915;
+            -webkit-font-smoothing: antialiased;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #D6D2C4; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #B8B3A2; }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .panel-enter { animation: fadeSlide 0.22s ease-out forwards; }
+
+        /* 3D Flashcard Flip */
+        .perspective-1000 { perspective: 1000px; }
+        .preserve-3d { transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-terracotta-soft selection:text-terracotta">
+
+    <!-- =========================================================================
+         CLAUDE-INSPIRED MINIMALIST TOP HEADER
+    ========================================================================== -->
+    <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-borderwarm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand / Teacher Persona -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-terracotta text-white flex items-center justify-center shadow-sm shrink-0">
+                    <i class="fa-solid fa-feather-pointed text-base"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-serif font-bold text-lg sm:text-xl tracking-tight text-ink leading-none">
+                            A1 Ustoz Ish Maydoni
+                        </h1>
+                        <span class="px-2 py-0.5 rounded-full bg-terracotta-soft border border-terracotta-border text-terracotta text-[10px] font-bold uppercase tracking-wider">
+                            1-Bosqich
+                        </span>
+                    </div>
+                    <p class="text-xs text-muted mt-0.5">
+                        Professional English Teacher • 1–22 Kun • 4 Ko'nikma & Red Murphy
+                    </p>
+                </div>
+            </div>
+
+            <!-- Clean Status Pills & Day Switcher -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold" title="Takrorlashda (Sariq)">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                    <span>Sariq: <strong id="hdr-yellow-count">0</strong></span>
+                </div>
+                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold" title="Yodlandi (Yashil)">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span>Yashil: <strong id="hdr-green-count">0</strong></span>
+                </div>
+
+                <!-- Day Switcher -->
+                <div class="flex items-center bg-surface border border-borderwarm rounded-xl p-1 shadow-2xs">
+                    <button type="button" onclick="changeDay(-1)" class="w-8 h-8 rounded-lg hover:bg-subtle text-muted hover:text-ink flex items-center justify-center transition" aria-label="Oldingi kun">
+                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                    </button>
+                    <select id="day-selector" onchange="selectDay(Number(this.value))" class="bg-transparent text-xs sm:text-sm font-bold text-ink px-2 py-1 focus:outline-none cursor-pointer">
+                    </select>
+                    <button type="button" onclick="changeDay(1)" class="w-8 h-8 rounded-lg hover:bg-subtle text-muted hover:text-ink flex items-center justify-center transition" aria-label="Keyingi kun">
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+
+                <button type="button" onclick="openReportModal()" class="px-3.5 py-2 rounded-xl bg-ink hover:bg-neutral-800 text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-2xs">
+                    <i class="fa-solid fa-paper-plane text-[11px]"></i>
+                    <span class="hidden sm:inline">Natijani Ustozga Yuborish</span>
+                    <span class="sm:hidden">Hisobot</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 6-Tab Workspace Navigation -->
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex overflow-x-auto gap-1 sm:gap-2 pb-0">
+            <button type="button" onclick="switchSkillTab('grammar')" id="tab-btn-grammar" class="skill-tab py-3 px-3.5 border-b-2 border-terracotta text-terracotta font-bold text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 transition">
+                <i class="fa-solid fa-chalkboard-user"></i> Grammatika & Video
+            </button>
+            <button type="button" onclick="switchSkillTab('vocab')" id="tab-btn-vocab" class="skill-tab py-3 px-3.5 border-b-2 border-transparent text-muted hover:text-ink font-medium text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 transition">
+                <i class="fa-solid fa-layer-group"></i> So'zlar (Sariq / Yashil)
+            </button>
+            <button type="button" onclick="switchSkillTab('reading')" id="tab-btn-reading" class="skill-tab py-3 px-3.5 border-b-2 border-transparent text-muted hover:text-ink font-medium text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 transition">
+                <i class="fa-solid fa-book-open"></i> Reading (O'qish)
+            </button>
+            <button type="button" onclick="switchSkillTab('listening')" id="tab-btn-listening" class="skill-tab py-3 px-3.5 border-b-2 border-transparent text-muted hover:text-ink font-medium text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 transition">
+                <i class="fa-solid fa-headphones"></i> Listening (Tinglash)
+            </button>
+            <button type="button" onclick="switchSkillTab('writing')" id="tab-btn-writing" class="skill-tab py-3 px-3.5 border-b-2 border-transparent text-muted hover:text-ink font-medium text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 transition">
+                <i class="fa-solid fa-pen-nib"></i> Writing (Yozish)
+            </button>
+            <button type="button" onclick="switchSkillTab('speaking')" id="tab-btn-speaking" class="skill-tab py-3 px-3.5 border-b-2 border-transparent text-muted hover:text-ink font-medium text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 transition">
+                <i class="fa-solid fa-microphone"></i> Speaking (Gapirish)
+            </button>
+        </nav>
+    </header>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-ink text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-medium max-w-sm">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-msg">Bajarildi!</span>
+    </div>
+
+    <!-- Teacher Report Modal (No alert/confirm) -->
+    <div id="report-modal" class="fixed inset-0 z-50 hidden bg-ink/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-surface border border-borderwarm rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 panel-enter">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-terracotta-soft text-terracotta flex items-center justify-center">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif font-bold text-lg text-ink">Ustozga Kunlik Hisobot</h3>
+                        <p class="text-xs text-muted">Nusxalab chatga tashlang — shaxsan tekshirib tahlil beraman.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeReportModal()" class="w-8 h-8 rounded-xl hover:bg-subtle text-muted flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <textarea id="report-textarea" rows="9" readonly class="w-full bg-paper border border-borderwarm rounded-2xl p-3.5 text-xs font-mono text-ink leading-relaxed focus:outline-none"></textarea>
+            <div class="flex items-center justify-end gap-2">
+                <button type="button" onclick="closeReportModal()" class="px-4 py-2.5 rounded-xl bg-subtle hover:bg-borderwarm/60 text-ink text-xs font-semibold transition">
+                    Yopish
+                </button>
+                <button type="button" onclick="copyTeacherReport()" class="px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-semibold flex items-center gap-2 transition shadow-sm">
+                    <i class="fa-solid fa-copy"></i> Nusxalash (Copy)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         MAIN WORKSPACE CONTAINER
+    ========================================================================== -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+        <!-- =====================================================================
+             TAB 1: GRAMMATIKA, SODDA VIDEO DARSLAR, 10 TA MISOL & 3 SAVOLLIK TEST
+        ====================================================================== -->
+        <section id="panel-grammar" class="space-y-6 panel-enter">
+            <!-- Lesson Hero Card -->
+            <div class="bg-surface border border-borderwarm rounded-3xl p-5 sm:p-7 shadow-2xs space-y-5">
+                <div class="flex flex-wrap items-start justify-between gap-4 border-b border-borderwarm pb-5">
+                    <div class="space-y-1">
+                        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-subtle text-muted text-[11px] font-bold uppercase tracking-wider">
+                            <span id="g-day-badge">1-KUN • A1 POYDEVOR</span>
+                            <span>•</span>
+                            <span id="g-murphy-unit">Red Murphy Unit 1</span>
+                        </div>
+                        <h2 id="g-title" class="font-serif text-2xl sm:text-3xl font-bold text-ink tracking-tight pt-1">
+                            'To Be' fe'li (am / is / are) — Kim va Qanday?
+                        </h2>
+                    </div>
+
+                    <button type="button" onclick="speakGrammarRule()" class="px-4 py-2.5 rounded-xl bg-terracotta-soft hover:bg-terracotta text-terracotta hover:text-white border border-terracotta-border text-xs font-bold flex items-center gap-2 transition shrink-0">
+                        <i class="fa-solid fa-volume-high"></i> Qoida va Formulani Eshitish
+                    </button>
+                </div>
+
+                <!-- 3-Step Ultra-Simple Teacher Explanation (Claude-style clean blocks) -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-terracotta">
+                        <i class="fa-solid fa-sparkles"></i> Professional Ustozning 3 Qadamli Sodda Izohi
+                    </div>
+                    <div id="g-simple-steps" class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Golden Formula Box -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-paper border border-borderwarm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-muted block mb-1">Oltin Formula (Yodlab oling):</span>
+                        <p id="g-formula" class="font-mono text-xs sm:text-sm font-bold text-ink"></p>
+                    </div>
+                    <span class="px-3 py-1.5 rounded-xl bg-surface border border-borderwarm text-xs font-semibold text-muted shrink-0">
+                        Qizil Murphy qoidasi
+                    </span>
+                </div>
+            </div>
+
+            <!-- Embedded Video Lessons (Uzbek + English Simple Explanations) -->
+            <div class="bg-surface border border-borderwarm rounded-3xl p-5 sm:p-7 shadow-2xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-ink flex items-center gap-2">
+                            <i class="fa-brands fa-youtube text-rose-600"></i> Mavzuni Sodda Tushuntiruvchi Video Darslar
+                        </h3>
+                        <p class="text-xs text-muted mt-0.5">Avval o'zbek tilidagi sodda tushuntirishni ko'ring, so'ng inglizcha talaffuz videosini tomosha qiling.</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-subtle p-1 rounded-xl border border-borderwarm">
+                        <button type="button" onclick="switchVideoSource('uz')" id="vid-btn-uz" class="px-3 py-1.5 rounded-lg bg-surface text-ink shadow-2xs text-xs font-bold transition">
+                            🇺🇿 O'zbekcha Dars
+                        </button>
+                        <button type="button" onclick="switchVideoSource('en')" id="vid-btn-en" class="px-3 py-1.5 rounded-lg text-muted hover:text-ink text-xs font-bold transition">
+                            🇬🇧 Inglizcha Dars
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <!-- Responsive YouTube Embed Player -->
+                    <div class="lg:col-span-8">
+                        <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-neutral-900 border border-borderwarm shadow-inner">
+                            <iframe id="lesson-video-iframe" class="w-full h-full" src="" title="Ingliz tili video darsi" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+
+                    <!-- Video Cards & Direct Fallback Links -->
+                    <div class="lg:col-span-4 space-y-3">
+                        <div id="video-uz-card" onclick="switchVideoSource('uz')" class="p-4 rounded-2xl border-2 border-terracotta bg-terracotta-soft/60 cursor-pointer transition space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold text-terracotta uppercase">1-Video • O'zbek tilida</span>
+                                <span class="text-[11px] font-semibold text-muted">Ibrat Farzandlari</span>
+                            </div>
+                            <h4 id="video-uz-title" class="font-bold text-sm text-ink leading-snug">TO BE VERB | 1-dars | 0 dan o'rganish</h4>
+                            <a id="video-uz-link" href="https://www.youtube.com/watch?v=BOUyn2bpHvM" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-terracotta hover:underline pt-1">
+                                YouTube'da ochish <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+
+                        <div id="video-en-card" onclick="switchVideoSource('en')" class="p-4 rounded-2xl border border-borderwarm bg-paper hover:border-terracotta/50 cursor-pointer transition space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold text-emerald-700 uppercase">2-Video • Sodda Inglizcha</span>
+                                <span class="text-[11px] font-semibold text-muted">Shaw English Online</span>
+                            </div>
+                            <h4 id="video-en-title" class="font-bold text-sm text-ink leading-snug">Subject Pronouns + 'be' verb (am, is, are)</h4>
+                            <a id="video-en-link" href="https://www.youtube.com/watch?v=mKxKVi0N6yc" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:underline pt-1">
+                                YouTube'da ochish <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-subtle/80 border border-borderwarm text-xs text-muted leading-relaxed">
+                            <strong class="text-ink">Ustoz maslahati:</strong> Videoni ko'rayotganda diktor aytgan gaplarni pauza qilib, ovoz chiqarib 2 martadan qaytaring.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kunlik 3 Savollik Tez Tekshiruv (Prominent Checkup Card) -->
+            <div class="bg-surface border border-borderwarm rounded-3xl p-5 sm:p-7 shadow-2xs space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">
+                            Tezkor Nazorat
+                        </span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink mt-1.5">
+                            Kunlik 3 Savollik Tez Tekshiruv
+                        </h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="quick3-badge" class="px-3.5 py-1.5 rounded-xl bg-subtle border border-borderwarm text-xs font-bold text-ink">
+                            Natija: 0 / 3
+                        </span>
+                        <button type="button" onclick="gradeQuick3Quiz()" class="px-4 py-2 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-bold transition shadow-xs">
+                            Tekshirish
+                        </button>
+                    </div>
+                </div>
+
+                <div id="quick3-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- 3 questions injected via JS -->
+                </div>
+            </div>
+
+            <!-- 10 Ta Tayyor Misol (Red Murphy Style: +, -, ?) -->
+            <div class="bg-surface border border-borderwarm rounded-3xl p-5 sm:p-7 shadow-2xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink">
+                            10 Ta Tayyor Misol (Qizil Murphy Uslubida)
+                        </h3>
+                        <p class="text-xs text-muted mt-0.5">Har bir mavzu bo'yicha darak (+), inkor (–) va so'roq (?) gaplar. Audio tugmasini bosib talaffuzini tinglang.</p>
+                    </div>
+                    <button type="button" onclick="playAll10Examples()" class="px-3.5 py-2 rounded-xl bg-subtle hover:bg-borderwarm/70 text-ink text-xs font-bold flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-play text-terracotta"></i> Barcha 10 misolni eshitish
+                    </button>
+                </div>
+
+                <div id="ten-examples-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <!-- 10 examples injected via JS -->
+                </div>
+            </div>
+
+            <!-- Red Murphy Interactive Exercises (Gap Fill + Error Correction) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Exercise A: Gap Fill -->
+                <div class="bg-surface border border-borderwarm rounded-3xl p-5 sm:p-6 shadow-2xs space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-serif text-lg font-bold text-ink">1-Mashq: Bo'sh joyni to'ldiring (Murphy)</h4>
+                        <button type="button" onclick="checkMurphyGapFill()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                            Tekshirish
+                        </button>
+                    </div>
+                    <div id="murphy-gap-list" class="space-y-3"></div>
+                </div>
+
+                <!-- Exercise B: Correct the Mistake -->
+                <div class="bg-surface border border-borderwarm rounded-3xl p-5 sm:p-6 shadow-2xs space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-serif text-lg font-bold text-ink">2-Mashq: Xatoni toping va to'g'rilang</h4>
+                        <button type="button" onclick="checkMurphyErrorFix()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                            Tekshirish
+                        </button>
+                    </div>
+                    <div id="murphy-error-list" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 2: SO'ZLAR (SARIQ VA YASHIL RANG TIZIMI + FLASHCARD)
+        ====================================================================== -->
+        <section id="panel-vocab" class="hidden space-y-6 panel-enter">
+            <div class="bg-surface border border-borderwarm rounded-3xl p-5 sm:p-7 shadow-2xs space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 id="vocab-heading" class="font-serif text-2xl font-bold text-ink">
+                            1-Kun A1 So'zlari (Sariq / Yashil Yodlash Tizimi)
+                        </h2>
+                        <p class="text-xs text-muted mt-0.5">
+                            Yodlanayotgan so'zni <strong class="text-amber-600">Sariq (Takrorlashda)</strong>, to'liq eslab qolganingizni <strong class="text-emerald-600">Yashil (Yodlandi)</strong> qilib belgilang.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="setVocabMode('cards')" id="vmode-cards" class="px-3.5 py-2 rounded-xl bg-ink text-white text-xs font-bold transition">
+                            <i class="fa-solid fa-grid-2 mr-1"></i> Kartochkalar
+                        </button>
+                        <button type="button" onclick="setVocabMode('flashcard')" id="vmode-flashcard" class="px-3.5 py-2 rounded-xl bg-subtle text-ink hover:bg-borderwarm/70 text-xs font-bold transition">
+                            <i class="fa-solid fa-clone mr-1"></i> Flashcard Mashq
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Color Status Filter Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-borderwarm">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" onclick="setVocabFilter('all')" id="vfilter-all" class="px-3 py-1.5 rounded-xl bg-ink text-white text-xs font-bold transition">
+                            Barchasi (<span id="cnt-all">0</span>)
+                        </button>
+                        <button type="button" onclick="setVocabFilter('yellow')" id="vfilter-yellow" class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold transition">
+                            🟡 Sariqlar (<span id="cnt-yellow">0</span>)
+                        </button>
+                        <button type="button" onclick="setVocabFilter('green')" id="vfilter-green" class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold transition">
+                            🟢 Yashillar (<span id="cnt-green">0</span>)
+                        </button>
+                        <button type="button" onclick="setVocabFilter('none')" id="vfilter-none" class="px-3 py-1.5 rounded-xl bg-subtle text-muted text-xs font-bold transition">
+                            Belgilanmagan (<span id="cnt-none">0</span>)
+                        </button>
+                    </div>
+
+                    <button type="button" onclick="markAllDayWordsGreen()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                        <i class="fa-solid fa-check-double mr-1"></i> Barchasini Yashil qilish
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cards Grid -->
+            <div id="vocab-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Word cards injected via JS -->
+            </div>
+
+            <!-- Flashcard View -->
+            <div id="vocab-flashcard-box" class="hidden bg-surface border border-borderwarm rounded-3xl p-6 sm:p-8 shadow-2xs space-y-6">
+                <div class="flex items-center justify-between max-w-lg mx-auto">
+                    <span id="fc-counter" class="text-xs font-bold text-muted">1 / 12</span>
+                    <span id="fc-status-pill" class="px-2.5 py-1 rounded-full text-xs font-bold bg-subtle text-muted">Belgilanmagan</span>
+                </div>
+
+                <div onclick="flipCard()" class="perspective-1000 max-w-lg mx-auto h-64 cursor-pointer select-none">
+                    <div id="fc-card-inner" class="preserve-3d relative w-full h-full">
+                        <!-- Front -->
+                        <div class="backface-hidden absolute inset-0 rounded-3xl bg-paper border-2 border-borderwarm p-6 flex flex-col items-center justify-center text-center shadow-sm">
+                            <span id="fc-pos" class="px-2.5 py-0.5 rounded-lg bg-terracotta-soft text-terracotta text-xs font-bold mb-2">noun</span>
+                            <h3 id="fc-en" class="font-serif text-3xl sm:text-4xl font-bold text-ink">student</h3>
+                            <p id="fc-ipa" class="text-xs font-mono text-muted mt-1">/ˈstjuːdnt/</p>
+                            <button type="button" onclick="event.stopPropagation(); speakCurrentFc();" class="mt-4 px-4 py-2 rounded-xl bg-ink text-white text-xs font-semibold flex items-center gap-1.5">
+                                <i class="fa-solid fa-volume-high"></i> Eshitish
+                            </button>
+                            <span class="text-[11px] text-muted mt-3">Tarjimasini ko'rish uchun bosing ↻</span>
+                        </div>
+
+                        <!-- Back -->
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl bg-ink text-white p-6 flex flex-col items-center justify-center text-center shadow-sm">
+                            <span class="text-[11px] uppercase tracking-wider text-neutral-400 mb-1">O'zbekcha ma'nosi</span>
+                            <h3 id="fc-uz" class="font-serif text-2xl sm:text-3xl font-bold">o'quvchi / talaba</h3>
+                            <div class="mt-4 p-3 rounded-2xl bg-white/10 text-xs max-w-sm space-y-1">
+                                <p id="fc-ex" class="italic">"I am a good student."</p>
+                                <p id="fc-ex-uz" class="text-neutral-300">"Men yaxshi o'quvchiman."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="max-w-lg mx-auto flex flex-wrap items-center justify-between gap-2">
+                    <button type="button" onclick="stepFlashcard(-1)" class="px-4 py-2.5 rounded-xl bg-subtle hover:bg-borderwarm/70 text-ink text-xs font-bold">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Oldingi
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="setFlashcardWordStatus('yellow')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-xs">
+                            🟡 Sariq (Takrorlash)
+                        </button>
+                        <button type="button" onclick="setFlashcardWordStatus('green')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs">
+                            🟢 Yashil (Yodlandi)
+                        </button>
+                    </div>
+                    <button type="button" onclick="stepFlashcard(1)" class="px-4 py-2.5 rounded-xl bg-subtle hover:bg-borderwarm/70 text-ink text-xs font-bold">
+                        Keyingi <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 3: READING (O'QISH VA TUSHUNISH)
+        ====================================================================== -->
+        <section id="panel-reading" class="hidden space-y-6 panel-enter">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 bg-surface border border-borderwarm rounded-3xl p-5 sm:p-7 shadow-2xs space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderwarm pb-4">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta">A1 Reading Matni</span>
+                            <h2 id="reading-title" class="font-serif text-xl sm:text-2xl font-bold text-ink mt-0.5"></h2>
+                        </div>
+                        <button type="button" onclick="speakReadingPassage()" class="px-3.5 py-2 rounded-xl bg-subtle hover:bg-borderwarm/70 text-ink text-xs font-bold flex items-center gap-1.5">
+                            <i class="fa-solid fa-volume-high text-terracotta"></i> Matnni O'qib Berish
+                        </button>
+                    </div>
+
+                    <div id="reading-text" class="text-sm sm:text-base leading-relaxed text-ink bg-paper p-5 rounded-2xl border border-borderwarm font-normal space-y-3">
+                    </div>
+
+                    <div class="pt-1">
+                        <span class="text-xs font-bold text-muted block mb-2">Matndagi kalit so'zlar lug'ati:</span>
+                        <div id="reading-glossary" class="flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-surface border border-borderwarm rounded-3xl p-5 sm:p-7 shadow-2xs space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-serif text-xl font-bold text-ink">Matn Bo'yicha Savollar</h3>
+                        <button type="button" onclick="checkReadingAnswers()" class="px-3.5 py-1.5 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-bold">
+                            Tekshirish
+                        </button>
+                    </div>
+                    <div id="reading-questions" class="space-y-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 4: LISTENING (TINGLASH — 0.8x SEKIN VA 1.0x ODDIY TEZLIK)
+        ====================================================================== -->
+        <section id="panel-listening" class="hidden space-y-6 panel-enter">
+            <div class="bg-surface border border-borderwarm rounded-3xl p-5 sm:p-7 shadow-2xs space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-borderwarm pb-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">A1 Listening Mashqi</span>
+                        <h2 id="listening-title" class="font-serif text-xl sm:text-2xl font-bold text-ink mt-0.5"></h2>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="playListeningAudio(0.75)" class="px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-900 text-xs font-bold flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-snail"></i> Sekin (0.75x)
+                        </button>
+                        <button type="button" onclick="playListeningAudio(1.0)" class="px-4 py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-bold flex items-center gap-1.5 transition shadow-xs">
+                            <i class="fa-solid fa-play"></i> Oddiy Tezlik (1.0x)
+                        </button>
+                        <button type="button" onclick="toggleListeningTranscript()" class="px-3.5 py-2.5 rounded-xl bg-subtle hover:bg-borderwarm/70 text-ink text-xs font-bold transition">
+                            <i class="fa-solid fa-eye mr-1"></i> Matnini Ko'rsatish
+                        </button>
+                    </div>
+                </div>
+
+                <div id="listening-transcript-box" class="hidden p-4 rounded-2xl bg-paper border border-borderwarm text-sm leading-relaxed space-y-1">
+                    <div class="text-[11px] font-bold uppercase text-muted">Audio matni (Transcript):</div>
+                    <p id="listening-transcript-en" class="font-medium text-ink"></p>
+                    <p id="listening-transcript-uz" class="text-xs text-muted pt-1"></p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-serif text-lg font-bold text-ink">Tinglab Tushunish Savollari</h3>
+                        <button type="button" onclick="checkListeningAnswers()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                            Javoblarni Tekshirish
+                        </button>
+                    </div>
+                    <div id="listening-questions" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 5: WRITING (YOZISH VA USTOZ TEKSHIRUVI)
+        ====================================================================== -->
+        <section id="panel-writing" class="hidden space-y-6 panel-enter">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-5 bg-surface border border-borderwarm rounded-3xl p-5 sm:p-6 shadow-2xs space-y-4">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Writing Vazifasi</span>
+                    <h2 id="writing-prompt-title" class="font-serif text-xl font-bold text-ink"></h2>
+                    <p id="writing-prompt-desc" class="text-xs sm:text-sm text-muted leading-relaxed"></p>
+
+                    <div class="p-4 rounded-2xl bg-paper border border-borderwarm space-y-1.5">
+                        <div class="text-[11px] font-bold uppercase text-muted">Ustoz Namunasi (Model Answer):</div>
+                        <p id="writing-model-text" class="text-xs sm:text-sm text-ink italic leading-relaxed"></p>
+                    </div>
+
+                    <div>
+                        <span class="text-xs font-bold text-ink block mb-1.5">Ishlatish tavsiya etiladigan so'zlar:</span>
+                        <div id="writing-keywords" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-surface border border-borderwarm rounded-3xl p-5 sm:p-6 shadow-2xs space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-serif text-xl font-bold text-ink">Sizning Matningiz</h3>
+                        <span id="writing-word-count" class="px-3 py-1 rounded-full bg-subtle text-xs font-bold text-ink">0 ta so'z</span>
+                    </div>
+
+                    <textarea id="writing-input" oninput="onWritingInput()" rows="7" placeholder="Ingliz tilida sodda va aniq gaplar yozing..." class="w-full bg-paper border border-borderwarm rounded-2xl p-4 text-sm text-ink leading-relaxed focus:outline-none focus:border-terracotta"></textarea>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <button type="button" onclick="evaluateWriting()" class="px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-bold transition shadow-xs">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> Ustoz Tekshiruvi & Saqlash
+                        </button>
+                        <span class="text-xs text-muted">Tavsiya etilgan hajm: kamida 25–40 ta so'z</span>
+                    </div>
+
+                    <div id="writing-feedback-box" class="hidden p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 text-xs sm:text-sm text-emerald-950 leading-relaxed">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 6: SPEAKING (GAPIRISH VA OVOZ YOZISH)
+        ====================================================================== -->
+        <section id="panel-speaking" class="hidden space-y-6 panel-enter">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 bg-surface border border-borderwarm rounded-3xl p-5 sm:p-6 shadow-2xs space-y-4">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Speaking Savol-Javob Kartochkalari</span>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink">Ovoz Chiqarib Javob Bering</h2>
+                    <p class="text-xs text-muted">Savolni tinglang, avval o'zingiz ovoz chiqarib javob bering, so'ng namuna javobni eshiting.</p>
+
+                    <div id="speaking-cards-list" class="space-y-3"></div>
+                </div>
+
+                <div class="lg:col-span-5 bg-surface border border-borderwarm rounded-3xl p-5 sm:p-6 shadow-2xs space-y-4">
+                    <h3 class="font-serif text-xl font-bold text-ink">O'z Ovozingizni Yozib Tekshiring</h3>
+                    <p class="text-xs text-muted leading-relaxed">Mikrofon tugmasini bosing, javobingizni ingliz tilida ayting va o'z talaffuzingizni qayta tinglang.</p>
+
+                    <div class="p-5 rounded-2xl bg-paper border border-borderwarm text-center space-y-4">
+                        <div id="rec-status" class="text-xs font-bold text-muted">Mikrofon tayyor</div>
+                        <div class="flex items-center justify-center gap-3">
+                            <button type="button" id="btn-rec-start" onclick="startVoiceRecording()" class="px-4 py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-xs font-bold flex items-center gap-2 transition">
+                                <i class="fa-solid fa-microphone"></i> Yozishni boshlash
+                            </button>
+                            <button type="button" id="btn-rec-stop" onclick="stopVoiceRecording()" disabled class="px-4 py-2.5 rounded-xl bg-subtle text-muted text-xs font-bold flex items-center gap-2 disabled:opacity-50">
+                                <i class="fa-solid fa-stop"></i> To'xtatish
+                            </button>
+                        </div>
+                        <audio id="rec-audio-player" controls class="w-full hidden mt-2"></audio>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-borderwarm py-5 text-center text-xs text-muted">
+        <p><strong>A1 Ustoz Ish Maydoni</strong> • Claude Minimalist Ta'lim Muhiti • 1-Bosqich: A1 Daraja (1–22 Kun)</p>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. A1 CURRICULUM DATA (DAYS 1–22: VIDEOS, 3-STEP RULES, 10 EXAMPLES, MURPHY, 4 SKILLS)
+        // =========================================================================
+        const LESSONS = [{"unit": "1-dars", "title": "Subject Pronouns (Kishilik olmoshlari)", "formula": "Subject Pronoun + am / is / are (yoki Verb) + Object", "steps": [{"step": "Qachon ishlatamiz?", "text": "Gapda shaxs yoki narsaning ismini qayta-qayta takrorlamaslik uchun uning o‘rniga ishlatiladi (Men, sen, u, biz, siz, ular). Ular doim gapning boshida keladi va asosan am / is / are bog‘lamalari hamda oddiy fe’llar bilan qo‘llanadi."}, {"step": "Formula", "text": "Subject Pronoun + am / is / are (yoki Verb) + Object"}, {"step": "Eslab qoling (Signal birikmalar)", "text": "I ➔ am | He / She / It (birlik) ➔ is | You / We / They (ko‘plik) ➔ are. Oddiy fe’llar bilan: I/You/We/They + V1, He/She/It + V-s."}], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [{"type": "+", "en": "I am a student.", "uz": "Men talabaman. (Birlik - To be)"}, {"type": "+", "en": "You are my best friend.", "uz": "Sen mening eng yaxshi do‘stimsan. (Birlik - To be)"}, {"type": "+", "en": "He is a smart boy.", "uz": "U aqlli bola. (O‘g‘il bola - To be)"}, {"type": "+", "en": "She is a doctor.", "uz": "U shifokor. (Qiz bola - To be)"}, {"type": "+", "en": "It is a nice cat.", "uz": "U yoqimli mushuk. (Narsa/Hayvon - To be)"}, {"type": "+", "en": "We are happy today.", "uz": "Biz bugun xursandmiz. (Ko‘plik - To be)"}, {"type": "–", "en": "I am not tired.", "uz": "Men charchamaganman."}, {"type": "–", "en": "He is not lazy.", "uz": "U dangasa emas."}, {"type": "?", "en": "Am I right?", "uz": "Men haqmanmi?"}, {"type": "?", "en": "Are you a student?", "uz": "Sen talabamisan?"}], "quick3": [], "gapFill": [{"prompt": "Mary is kind. is my sister. (She / He / We)", "answer": ""}, {"prompt": "am 18 years old. (I / You / He)", "answer": ""}, {"prompt": "Ali and Bob are here. are friends. (They / He / It)", "answer": ""}, {"prompt": "This is a dog. is very big. (It / She / We)", "answer": ""}, {"prompt": "My brother is tall. is a player. (He / She / I)", "answer": ""}, {"prompt": "Are happy today? (you / he / am)", "answer": ""}, {"prompt": "My friend and I are ready. are at school. (We / They / She)", "answer": ""}, {"prompt": "speak English well. (You / He / She)", "answer": ""}, {"prompt": "live in Tashkent. (They / He / It)", "answer": ""}, {"prompt": "likes ice cream. (She / We / You)", "answer": ""}], "errorFix": [{"wrong": "Her is a good doctor.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "We are students.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Me am twenty years old.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Us are from Uzbekistan.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Them play football every day.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "He is my brother.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Him likes apples.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}], "words": [{"en": "I", "uz": "Men", "ipa": "", "pos": "", "ex": "I am at home.", "exUz": "Men uydaman.", "id": "d1_1"}, {"en": "You", "uz": "Sen / Siz", "ipa": "", "pos": "", "ex": "You are my friend.", "exUz": "Sen mening do‘stimsan.", "id": "d1_2"}, {"en": "He", "uz": "U (erkak)", "ipa": "", "pos": "", "ex": "He is my brother.", "exUz": "U mening akam.", "id": "d1_3"}, {"en": "She", "uz": "U (ayol)", "ipa": "", "pos": "", "ex": "She is a nurse.", "exUz": "U hamshira.", "id": "d1_4"}, {"en": "It", "uz": "U (jonzot/buyum)", "ipa": "", "pos": "", "ex": "It is a small cat.", "exUz": "Bu kichkina mushuk.", "id": "d1_5"}, {"en": "We", "uz": "Biz", "ipa": "", "pos": "", "ex": "We are in class.", "exUz": "Biz darsdamiz.", "id": "d1_6"}, {"en": "They", "uz": "Ular", "ipa": "", "pos": "", "ex": "They are from Samarkand.", "exUz": "Ular Samarqanddan.", "id": "d1_7"}, {"en": "Person", "uz": "Inson", "ipa": "", "pos": "", "ex": "She is a good person.", "exUz": "U yaxshi inson.", "id": "d1_8"}, {"en": "People", "uz": "Odamlar", "ipa": "", "pos": "", "ex": "Many people are here.", "exUz": "Bu yerda ko‘p odam bor.", "id": "d1_9"}, {"en": "Man", "uz": "Erkak", "ipa": "", "pos": "", "ex": "That man is tall.", "exUz": "Ana u erkak baland bo‘yli.", "id": "d1_10"}, {"en": "Woman", "uz": "Ayol", "ipa": "", "pos": "", "ex": "The woman is a doctor.", "exUz": "Bu ayol shifokor.", "id": "d1_11"}, {"en": "Boy", "uz": "O'g'il bola", "ipa": "", "pos": "", "ex": "The boy is happy.", "exUz": "O‘g‘il bola xursand.", "id": "d1_12"}, {"en": "Girl", "uz": "Qiz bola", "ipa": "", "pos": "", "ex": "The girl is smart.", "exUz": "Qiz bola aqlli.", "id": "d1_13"}, {"en": "Child", "uz": "Bola", "ipa": "", "pos": "", "ex": "The child is hungry.", "exUz": "Bolaning qorni och.", "id": "d1_14"}, {"en": "Adult", "uz": "Katta yoshli", "ipa": "", "pos": "", "ex": "He is an adult.", "exUz": "U katta yoshli.", "id": "d1_15"}, {"en": "Friend", "uz": "Do'st", "ipa": "", "pos": "", "ex": "Ali is my best friend.", "exUz": "Ali mening eng yaqin do‘stim.", "id": "d1_16"}, {"en": "Neighbor", "uz": "Qo'shni", "ipa": "", "pos": "", "ex": "Our neighbor is kind.", "exUz": "Qo‘shnimiz mehribon.", "id": "d1_17"}, {"en": "Guest", "uz": "Mehmon", "ipa": "", "pos": "", "ex": "We have a guest today.", "exUz": "Bugun mehmonimiz bor.", "id": "d1_18"}, {"en": "Stranger", "uz": "Notanish", "ipa": "", "pos": "", "ex": "He is a stranger to me.", "exUz": "U menga notanish.", "id": "d1_19"}, {"en": "Partner", "uz": "Sherik", "ipa": "", "pos": "", "ex": "She is my speaking partner.", "exUz": "U mening suhbat sherigim.", "id": "d1_20"}], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}, {"unit": "2-dars", "title": "To be (am / is / are)", "formula": "Subject + am / is / are + Noun / Adjective / Place", "steps": [{"step": "Qachon ishlatamiz?", "text": "To be fe'li (hozirgi zamonda am, is, are) ingliz tilida shaxs yoki narsaning ismini, yoshini, kasbini, sifatini, holatini yoki qayerda joylashganini aytish uchun ishlatiladi."}, {"step": "Formula", "text": "Subject + am / is / are + Noun / Adjective / Place"}], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [{"type": "+", "en": "I am a student.", "uz": "Men talabaman."}, {"type": "+", "en": "You are smart.", "uz": "Sen aqllisan."}, {"type": "+", "en": "He is 25 years old.", "uz": "U 25 yoshda."}, {"type": "+", "en": "She is a teacher.", "uz": "U o'qituvchi."}, {"type": "+", "en": "It is cold today.", "uz": "Bugun sovuq."}, {"type": "+", "en": "We are in Tashkent.", "uz": "Biz Toshkentdamiz."}, {"type": "–", "en": "I am not a doctor.", "uz": "Men doktor emasman."}, {"type": "–", "en": "You are not tired.", "uz": "Sen charchamabsan."}, {"type": "?", "en": "Am I a student?", "uz": "Men talabamanmi?"}, {"type": "?", "en": "Are you happy?", "uz": "Xursandmisan?"}], "quick3": [], "gapFill": [{"prompt": "I a doctor.", "answer": ""}, {"prompt": "She 20 years old.", "answer": ""}, {"prompt": "They at home now.", "answer": ""}, {"prompt": "you happy today?", "answer": ""}, {"prompt": "He not lazy.", "answer": ""}, {"prompt": "We students.", "answer": ""}, {"prompt": "What your name?", "answer": ""}, {"prompt": "It very cold outside.", "answer": ""}, {"prompt": "she a teacher?", "answer": ""}, {"prompt": "You a great friend.", "answer": ""}], "errorFix": [{"wrong": "She are a good singer.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "You are happy.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "I is twenty years old.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Is he your brother?", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "We is in the office.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "They am not tired.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "She is at school.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}], "words": [{"en": "Doctor", "uz": "Shifokor", "ipa": "", "pos": "", "ex": "My mother is a doctor.", "exUz": "Onam shifokor.", "id": "d2_1"}, {"en": "Teacher", "uz": "O'qituvchi", "ipa": "", "pos": "", "ex": "Our teacher is kind.", "exUz": "O‘qituvchimiz mehribon.", "id": "d2_2"}, {"en": "Engineer", "uz": "Muhandis", "ipa": "", "pos": "", "ex": "He is an engineer.", "exUz": "U muhandis.", "id": "d2_3"}, {"en": "Student", "uz": "Talaba", "ipa": "", "pos": "", "ex": "I am a student.", "exUz": "Men talabaman.", "id": "d2_4"}, {"en": "Happy", "uz": "Baxtli", "ipa": "", "pos": "", "ex": "We are happy today.", "exUz": "Biz bugun baxtlimiz.", "id": "d2_5"}, {"en": "Sad", "uz": "Xafa", "ipa": "", "pos": "", "ex": "Why are you sad?", "exUz": "Nega xafasan?", "id": "d2_6"}, {"en": "Tired", "uz": "Charchagan", "ipa": "", "pos": "", "ex": "I am tired now.", "exUz": "Men hozir charchaganman.", "id": "d2_7"}, {"en": "Busy", "uz": "Band", "ipa": "", "pos": "", "ex": "My father is busy.", "exUz": "Otam band.", "id": "d2_8"}, {"en": "Ready", "uz": "Tayyor", "ipa": "", "pos": "", "ex": "Are you ready?", "exUz": "Tayyormisan?", "id": "d2_9"}, {"en": "Hungry", "uz": "Och", "ipa": "", "pos": "", "ex": "The baby is hungry.", "exUz": "Go‘dak och.", "id": "d2_10"}, {"en": "Thirsty", "uz": "Chanqagan", "ipa": "", "pos": "", "ex": "I am very thirsty.", "exUz": "Men juda chanqadim.", "id": "d2_11"}, {"en": "Tall", "uz": "Baland", "ipa": "", "pos": "", "ex": "My brother is tall.", "exUz": "Akam baland bo‘yli.", "id": "d2_12"}, {"en": "Short", "uz": "Past", "ipa": "", "pos": "", "ex": "This pencil is short.", "exUz": "Bu qalam kalta.", "id": "d2_13"}, {"en": "Smart", "uz": "Aqlli", "ipa": "", "pos": "", "ex": "She is a smart girl.", "exUz": "U aqlli qiz.", "id": "d2_14"}, {"en": "Kind", "uz": "Mehribon", "ipa": "", "pos": "", "ex": "Be kind to people.", "exUz": "Odamlarga mehribon bo‘ling.", "id": "d2_15"}, {"en": "Angry", "uz": "Jahli chiqqan", "ipa": "", "pos": "", "ex": "He is angry now.", "exUz": "U hozir jahli chiqqan.", "id": "d2_16"}, {"en": "Cold", "uz": "Sovuq", "ipa": "", "pos": "", "ex": "It is cold today.", "exUz": "Bugun sovuq.", "id": "d2_17"}, {"en": "Hot", "uz": "Issiq", "ipa": "", "pos": "", "ex": "The tea is hot.", "exUz": "Choy issiq.", "id": "d2_18"}, {"en": "Safe", "uz": "Xavfsiz", "ipa": "", "pos": "", "ex": "This place is safe.", "exUz": "Bu joy xavfsiz.", "id": "d2_19"}, {"en": "Clean", "uz": "Toza", "ipa": "", "pos": "", "ex": "My room is clean.", "exUz": "Xonam toza.", "id": "d2_20"}], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}, {"unit": "3-dars", "title": "Possessive Adjectives (Egalik sifatlari)", "formula": "Possessive Adjective + Noun", "steps": [{"step": "Qachon ishlatamiz?", "text": "Narsaning yoki shaxsning kimga tegishli ekanligini (egaligini) ko'rsatish uchun ishlatiladi. Ular har doim Otdan oldin keladi va hech qachon yolg'iz o'zi kelmaydi (masalan, my book)."}, {"step": "Formula", "text": "Possessive Adjective + Noun"}], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [{"type": "+", "en": "My name is Ali.", "uz": "Mening ismim Ali."}, {"type": "+", "en": "Where is your book?", "uz": "Sening kitobing qayerda?"}, {"type": "+", "en": "His car is fast.", "uz": "Uning mashinasi tez. (O'g'il bola)"}, {"type": "+", "en": "Her hair is long.", "uz": "Uning sochi uzun. (Qiz bola)"}, {"type": "+", "en": "The dog likes its food.", "uz": "Kuchuk o'zining ovqatini yoqtiradi."}, {"type": "+", "en": "Our house is big.", "uz": "Bizning uyimiz katta."}, {"type": "–", "en": "This is not my car.", "uz": "Bu mening mashinam emas."}, {"type": "–", "en": "That is not his pen.", "uz": "U uning ruchkasi emas."}, {"type": "?", "en": "Is this your book?", "uz": "Bu sening kitobingmi?"}, {"type": "?", "en": "Are these her shoes?", "uz": "Bular uning poyabzallarimi?"}], "quick3": [], "gapFill": [{"prompt": "I have a pen. This is pen.", "answer": ""}, {"prompt": "You have a car. That is car.", "answer": ""}, {"prompt": "He is a boy. name is Ali.", "answer": ""}, {"prompt": "She is my sister. hair is black.", "answer": ""}, {"prompt": "We study here. This is school.", "answer": ""}, {"prompt": "They bought a house. It is house.", "answer": ""}, {"prompt": "The cat is eating food.", "answer": ""}, {"prompt": "I like new shoes.", "answer": ""}, {"prompt": "John forgot keys at home.", "answer": ""}, {"prompt": "Mary called mother yesterday.", "answer": ""}], "errorFix": [{"wrong": "This is I book.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "She likes her dress.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Where is you bag?", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "He forgot him keys.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "They cleaned their room.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "We love us country.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "The dog drinks it water.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}], "words": [{"en": "Book", "uz": "Kitob", "ipa": "", "pos": "", "ex": "This is my book.", "exUz": "Bu mening kitobim.", "id": "d3_1"}, {"en": "Pen", "uz": "Ruchka", "ipa": "", "pos": "", "ex": "Her pen is blue.", "exUz": "Uning ruchkasi ko‘k.", "id": "d3_2"}, {"en": "Bag", "uz": "Sumka", "ipa": "", "pos": "", "ex": "Where is your bag?", "exUz": "Sumkang qayerda?", "id": "d3_3"}, {"en": "Car", "uz": "Mashina", "ipa": "", "pos": "", "ex": "His car is new.", "exUz": "Uning mashinasi yangi.", "id": "d3_4"}, {"en": "House", "uz": "Uy", "ipa": "", "pos": "", "ex": "Our house is big.", "exUz": "Uyimiz katta.", "id": "d3_5"}, {"en": "Phone", "uz": "Telefon", "ipa": "", "pos": "", "ex": "My phone is here.", "exUz": "Telefonim shu yerda.", "id": "d3_6"}, {"en": "Family", "uz": "Oila", "ipa": "", "pos": "", "ex": "I love my family.", "exUz": "Men oilamni yaxshi ko‘raman.", "id": "d3_7"}, {"en": "Key", "uz": "Kalit", "ipa": "", "pos": "", "ex": "This is our key.", "exUz": "Bu bizning kalitimiz.", "id": "d3_8"}, {"en": "Watch", "uz": "Qo'l soati", "ipa": "", "pos": "", "ex": "Your watch is nice.", "exUz": "Qo‘l soating chiroyli.", "id": "d3_9"}, {"en": "Computer", "uz": "Kompyuter", "ipa": "", "pos": "", "ex": "Their computer is old.", "exUz": "Ularning kompyuteri eski.", "id": "d3_10"}, {"en": "Dog", "uz": "It", "ipa": "", "pos": "", "ex": "Our dog is friendly.", "exUz": "Itimiz do‘stona.", "id": "d3_11"}, {"en": "Cat", "uz": "Mushuk", "ipa": "", "pos": "", "ex": "Her cat is white.", "exUz": "Uning mushugi oq.", "id": "d3_12"}, {"en": "Room", "uz": "Xona", "ipa": "", "pos": "", "ex": "This is my room.", "exUz": "Bu mening xonam.", "id": "d3_13"}, {"en": "Job", "uz": "Ish", "ipa": "", "pos": "", "ex": "I like my job.", "exUz": "Men ishimni yoqtiraman.", "id": "d3_14"}, {"en": "Idea", "uz": "G'oya", "ipa": "", "pos": "", "ex": "Your idea is good.", "exUz": "G‘oyang yaxshi.", "id": "d3_15"}, {"en": "Problem", "uz": "Muammo", "ipa": "", "pos": "", "ex": "It is not my problem.", "exUz": "Bu mening muammom emas.", "id": "d3_16"}, {"en": "Name", "uz": "Ism", "ipa": "", "pos": "", "ex": "My name is Aziz.", "exUz": "Mening ismim Aziz.", "id": "d3_17"}, {"en": "Life", "uz": "Hayot", "ipa": "", "pos": "", "ex": "Life is beautiful.", "exUz": "Hayot go‘zal.", "id": "d3_18"}, {"en": "Wallet", "uz": "Hamyon", "ipa": "", "pos": "", "ex": "His wallet is black.", "exUz": "Uning hamyoni qora.", "id": "d3_19"}, {"en": "Bicycle", "uz": "Velosiped", "ipa": "", "pos": "", "ex": "My bicycle is red.", "exUz": "Velosipedim qizil.", "id": "d3_20"}], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}, {"unit": "4-dars", "title": "Object Pronouns (To‘ldiruvchi olmoshlar)", "formula": "Subject + Verb + Object Pronoun (me, you, him, her, it, us, them)", "steps": [{"step": "Qachon ishlatamiz?", "text": "Gapda ish-harakat yo‘naltirilgan shaxs yoki narsani bildirish uchun ishlatiladi (Meni/menga, seni/senga, uni/unga...). Ular doim fe’ldan yoki ko‘makchilardan keyin keladi."}, {"step": "Formula", "text": "Subject + Verb + Object Pronoun (me, you, him, her, it, us, them)"}, {"step": "Signal ko‘makchilar (Prepositions + Object Pronoun)", "text": "look at me (menga qara), listen to him (uni tingla), for you (sen uchun), with us (biz bilan), talk to them (ular bilan gaplash)."}], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [{"type": "+", "en": "She knows me very well.", "uz": "U meni juda yaxshi taniydi."}, {"type": "+", "en": "I can help you today.", "uz": "Men bugun senga yordam bera olaman."}, {"type": "+", "en": "We saw him at the park.", "uz": "Biz uni (o‘g‘il bolani) bog‘da ko‘rdik."}, {"type": "+", "en": "He loves her very much.", "uz": "U uni (qiz bolani) juda yaxshi ko‘radi."}, {"type": "+", "en": "This book is good. Read it!", "uz": "(It ➔ it) Bu kitob yaxshi. Uni o‘qi!"}, {"type": "+", "en": "Our teacher helps us.", "uz": "O‘qituvchimiz bizga yordam beradi."}, {"type": "–", "en": "He does not know me.", "uz": "U meni tanimaydi."}, {"type": "–", "en": "I do not see him.", "uz": "Men uni ko‘rmayapman."}, {"type": "?", "en": "Do you know him?", "uz": "Uni taniysanmi?"}, {"type": "?", "en": "Can you help me?", "uz": "Menga yordam bera olasanmi?"}], "quick3": [], "gapFill": [{"prompt": "I am hungry. Give some bread. (I / me / my)", "answer": ""}, {"prompt": "Sara is nice. Everybody likes . (she / her / hers)", "answer": ""}, {"prompt": "We are lost. Please help . (we / us / our)", "answer": ""}, {"prompt": "This film is great. Watch ! (it / its / he)", "answer": ""}, {"prompt": "Bob is speaking. Listen to . (he / him / his)", "answer": ""}, {"prompt": "My parents are kind. I love . (they / them / their)", "answer": ""}, {"prompt": "Can I ask a question? (you / your / we)", "answer": ""}, {"prompt": "That gift is for . (I / me / my)", "answer": ""}, {"prompt": "Come with to the park. (we / us / our)", "answer": ""}, {"prompt": "Do you know ? (he / him / his)", "answer": ""}], "errorFix": [{"wrong": "Please give I a pen.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "We saw them yesterday.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Listen to she carefully.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "He invited we to the party.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Do you know he?", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "I can help you.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "This book is for they.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}], "words": [], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}, {"unit": "5-dars", "title": "Plurals (Ko‘plik)", "formula": "Singular Noun + -s / -es / -ies / -ves | Irregular Plurals", "steps": [{"step": "Qachon ishlatamiz?", "text": "Sanaladigan otlarning bittadan ko‘p ekanligini (o‘zbek tilidagi -lar qo‘shimchasi kabi) bildirish uchun ishlatiladi."}, {"step": "Formula", "text": "Singular Noun + -s / -es / -ies / -ves | Irregular Plurals"}, {"step": "Noto‘g‘ri ko‘plik otlar ro‘yxati (Irregular Nouns)", "text": "person ➔ people (odamlar), tooth ➔ teeth (tishlar), foot ➔ feet (oyoqlar), mouse ➔ mice (sichqonlar), sheep ➔ sheep (qo‘ylar), fish ➔ fish (baliqlar)."}], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [{"type": "+", "en": "a book ➔ two books (oddiy -s)", "uz": "bitta kitob ➔ ikkita kitoblar"}, {"type": "+", "en": "a bus ➔ three buses (-s, -sh, -ch, -x, -o + es)", "uz": "bitta avtobus ➔ uchta avtobuslar"}, {"type": "+", "en": "a city ➔ many cities (undosh + y ➔ -ies)", "uz": "bitta shahar ➔ ko‘p shaharlar"}, {"type": "+", "en": "a boy ➔ two boys (unli + y ➔ -s)", "uz": "bitta bola ➔ ikkita bolalar"}, {"type": "+", "en": "a wife ➔ two wives (-f / -fe ➔ -ves)", "uz": "rafiqa ➔ ikkita rafiqalar"}, {"type": "+", "en": "a child ➔ four children (noto‘g‘ri ot)", "uz": "bitta bola ➔ to‘rtta bolalar"}, {"type": "–", "en": "They are not students.", "uz": "Ular talabalar emas."}, {"type": "–", "en": "I do not have cats.", "uz": "Mening mushuklarim yo‘q."}, {"type": "?", "en": "Are these your books?", "uz": "Bular sening kitoblaringmi?"}, {"type": "?", "en": "Do you like apples?", "uz": "Olmalarni yoqtirasanmi?"}], "quick3": [], "gapFill": [{"prompt": "Three are playing. (child / children)", "answer": ""}, {"prompt": "She bought two . (watch / watches)", "answer": ""}, {"prompt": "Many are in the street. (person / people)", "answer": ""}, {"prompt": "I need five . (box / boxes)", "answer": ""}, {"prompt": "Uzbekistan has old . (city / cities)", "answer": ""}, {"prompt": "Brush your every day. (tooth / teeth)", "answer": ""}, {"prompt": "Two are talking. (woman / women)", "answer": ""}, {"prompt": "We saw white . (sheep / sheeps)", "answer": ""}, {"prompt": "The are on the table. (key / keys)", "answer": ""}, {"prompt": "My are cold. (foot / feet)", "answer": ""}], "errorFix": [{"wrong": "I have two childs.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "There are many people here.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Three mans are working.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "She bought two dresss.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "These citys are big.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "My hands are clean.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Cats likes mouses.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}], "words": [{"en": "Apple", "uz": "Olma", "ipa": "", "pos": "", "ex": "I have two apples.", "exUz": "Menda ikkita olma bor.", "id": "d5_1"}, {"en": "Chair", "uz": "Stul", "ipa": "", "pos": "", "ex": "Each chair is new.", "exUz": "Har bir stul yangi.", "id": "d5_2"}, {"en": "Table", "uz": "Stol", "ipa": "", "pos": "", "ex": "The table is round.", "exUz": "Stol dumaloq.", "id": "d5_3"}, {"en": "Window", "uz": "Deraza", "ipa": "", "pos": "", "ex": "Open the window.", "exUz": "Derazani oching.", "id": "d5_4"}, {"en": "Door", "uz": "Eshik", "ipa": "", "pos": "", "ex": "Close the door.", "exUz": "Eshikni yoping.", "id": "d5_5"}, {"en": "Flower", "uz": "Gul", "ipa": "", "pos": "", "ex": "This flower is beautiful.", "exUz": "Bu gul chiroyli.", "id": "d5_6"}, {"en": "Bird", "uz": "Qush", "ipa": "", "pos": "", "ex": "A bird can fly.", "exUz": "Qush ucha oladi.", "id": "d5_7"}, {"en": "Shoe", "uz": "Poyabzal", "ipa": "", "pos": "", "ex": "One shoe is under the bed.", "exUz": "Bitta poyabzal krovat tagida.", "id": "d5_8"}, {"en": "Shirt", "uz": "Ko'ylak", "ipa": "", "pos": "", "ex": "His shirt is white.", "exUz": "Uning ko‘ylagi oq.", "id": "d5_9"}, {"en": "Box", "uz": "Quti", "ipa": "", "pos": "", "ex": "The box is heavy.", "exUz": "Quti og‘ir.", "id": "d5_10"}, {"en": "Bus", "uz": "Avtobus", "ipa": "", "pos": "", "ex": "The bus is late.", "exUz": "Avtobus kechikyapti.", "id": "d5_11"}, {"en": "City", "uz": "Shahar", "ipa": "", "pos": "", "ex": "Tashkent is a big city.", "exUz": "Toshkent katta shahar.", "id": "d5_12"}, {"en": "Baby", "uz": "Go'dak", "ipa": "", "pos": "", "ex": "The baby is sleeping.", "exUz": "Go‘dak uxlayapti.", "id": "d5_13"}, {"en": "Tomato", "uz": "Pomidor", "ipa": "", "pos": "", "ex": "This tomato is red.", "exUz": "Bu pomidor qizil.", "id": "d5_14"}, {"en": "Potato", "uz": "Kartoshka", "ipa": "", "pos": "", "ex": "I need one potato.", "exUz": "Menga bitta kartoshka kerak.", "id": "d5_15"}, {"en": "Fish", "uz": "Baliq", "ipa": "", "pos": "", "ex": "Fish live in water.", "exUz": "Baliqlar suvda yashaydi.", "id": "d5_16"}, {"en": "Tooth", "uz": "Tish", "ipa": "", "pos": "", "ex": "My tooth hurts.", "exUz": "Tishim og‘riyapti.", "id": "d5_17"}, {"en": "Brush", "uz": "Chotqi", "ipa": "", "pos": "", "ex": "I have a new brush.", "exUz": "Menda yangi chotqi bor.", "id": "d5_18"}, {"en": "Class", "uz": "Sinf", "ipa": "", "pos": "", "ex": "Our class is big.", "exUz": "Sinfimiz katta.", "id": "d5_19"}, {"en": "Flowerpot", "uz": "Gultuvak", "ipa": "", "pos": "", "ex": "The flowerpot is on the window.", "exUz": "Gultuvak deraza tokchasida.", "id": "d5_20"}], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}, {"unit": "6-dars", "title": "Demonstrative Pronouns (Ko‘rsatish olmoshlari)", "formula": "This / That + is | These / Those + are", "steps": [{"step": "Qachon ishlatamiz?", "text": "Narsa yoki shaxslarni ko‘rsatib aytishda (bu, ana u, bular, ana ular) ularning yaqin yoki uzoqligiga hamda birlik yoki ko‘pligiga qarab ishlatiladi."}, {"step": "Formula", "text": "This / That + is | These / Those + are"}, {"step": "Signal so‘zlar (Masofa ko‘rsatkichlari)", "text": "here (bu yerda — yaqin: this / these), there / over there (u yerda / ana u yerda — uzoq: that / those)."}], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [{"type": "+", "en": "This is my new phone.", "uz": "Bu mening yangi telefonim."}, {"type": "+", "en": "That is a big house over there.", "uz": "Ana u katta uy."}, {"type": "+", "en": "These are sweet apples.", "uz": "Bular shirin olmalar."}, {"type": "+", "en": "Those are high mountains.", "uz": "Ana ular baland tog‘lar."}, {"type": "+", "en": "This book is very interesting.", "uz": "Bu kitob juda qiziqarli."}, {"type": "+", "en": "Those cars are expensive.", "uz": "Ana u mashinalar qimmat."}, {"type": "–", "en": "This is not my bag.", "uz": "Bu mening sumkam emas."}, {"type": "–", "en": "That is not a dog.", "uz": "Ana u kuchuk emas."}, {"type": "?", "en": "Is this your pen?", "uz": "Bu sening ruchkangmi?"}, {"type": "?", "en": "Is that your car?", "uz": "Ana u sening mashinangmi?"}], "quick3": [], "gapFill": [{"prompt": "is my bag right here. (This / These / Those)", "answer": ""}, {"prompt": "are my keys here. (This / That / These)", "answer": ""}, {"prompt": "Look! is a plane in the sky. (That / These / Those)", "answer": ""}, {"prompt": "trees over there are tall. (This / That / Those)", "answer": ""}, {"prompt": "Is your brother over there? (that / these / those)", "answer": ""}, {"prompt": "Are your glasses here? (this / that / these)", "answer": ""}, {"prompt": "boy over there is Ali. (That / These / Those)", "answer": ""}, {"prompt": "flowers here smell good. (This / That / These)", "answer": ""}, {"prompt": "stars in the sky are bright. (This / That / Those)", "answer": ""}, {"prompt": "chair here is comfortable. (This / These / Those)", "answer": ""}], "errorFix": [{"wrong": "This are my friends.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "These is a new phone.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Those cars are very fast.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "That are big houses.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "This book are interesting.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Is that your teacher?", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Those boy is my brother.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}], "words": [{"en": "Jacket", "uz": "Kurtka", "ipa": "", "pos": "", "ex": "This jacket is warm.", "exUz": "Bu kurtka issiq.", "id": "d6_1"}, {"en": "Hat", "uz": "Shapka", "ipa": "", "pos": "", "ex": "That hat is new.", "exUz": "Ana u shapka yangi.", "id": "d6_2"}, {"en": "Picture", "uz": "Rasm", "ipa": "", "pos": "", "ex": "This is a nice picture.", "exUz": "Bu chiroyli rasm.", "id": "d6_3"}, {"en": "Bottle", "uz": "Shisha", "ipa": "", "pos": "", "ex": "That bottle is empty.", "exUz": "Ana u shisha bo‘sh.", "id": "d6_4"}, {"en": "Plate", "uz": "Tarelka", "ipa": "", "pos": "", "ex": "This plate is clean.", "exUz": "Bu tarelka toza.", "id": "d6_5"}, {"en": "Spoon", "uz": "Qoshiq", "ipa": "", "pos": "", "ex": "This is my spoon.", "exUz": "Bu mening qoshig‘im.", "id": "d6_6"}, {"en": "Fork", "uz": "Vilka", "ipa": "", "pos": "", "ex": "That fork is dirty.", "exUz": "Ana u vilka iflos.", "id": "d6_7"}, {"en": "Knife", "uz": "Pichoq", "ipa": "", "pos": "", "ex": "This knife is sharp.", "exUz": "Bu pichoq o‘tkir.", "id": "d6_8"}, {"en": "Notebook", "uz": "Daftar", "ipa": "", "pos": "", "ex": "These are my notebook and pen.", "exUz": "Bular mening daftarim va ruchkam.", "id": "d6_9"}, {"en": "Pencil", "uz": "Qalam", "ipa": "", "pos": "", "ex": "Is this your pencil?", "exUz": "Bu sening qalamingmi?", "id": "d6_10"}, {"en": "Eraser", "uz": "O'chirgich", "ipa": "", "pos": "", "ex": "That is an eraser.", "exUz": "Ana u o‘chirgich.", "id": "d6_11"}, {"en": "Ruler", "uz": "Chizg'ich", "ipa": "", "pos": "", "ex": "This ruler is long.", "exUz": "Bu chizg‘ich uzun.", "id": "d6_12"}, {"en": "Map", "uz": "Xarita", "ipa": "", "pos": "", "ex": "That is a map of Uzbekistan.", "exUz": "Ana u O‘zbekiston xaritasi.", "id": "d6_13"}, {"en": "Lamp", "uz": "Lampa", "ipa": "", "pos": "", "ex": "This lamp is bright.", "exUz": "Bu lampa yorug‘.", "id": "d6_14"}, {"en": "Bed", "uz": "Krovat", "ipa": "", "pos": "", "ex": "That bed is big.", "exUz": "Ana u krovat katta.", "id": "d6_15"}, {"en": "Desk", "uz": "Yozuv stoli", "ipa": "", "pos": "", "ex": "This is my desk.", "exUz": "Bu mening yozuv stolim.", "id": "d6_16"}, {"en": "Mirror", "uz": "Ko'zgu", "ipa": "", "pos": "", "ex": "That mirror is old.", "exUz": "Ana u ko‘zgu eski.", "id": "d6_17"}, {"en": "Painting", "uz": "Tasvir", "ipa": "", "pos": "", "ex": "This painting is famous.", "exUz": "Bu tasvir mashhur.", "id": "d6_18"}, {"en": "Cushion", "uz": "Yostiqcha", "ipa": "", "pos": "", "ex": "These are soft cushion covers.", "exUz": "Bular yumshoq yostiqcha jildlari.", "id": "d6_19"}, {"en": "Blanket", "uz": "Ko'rpa", "ipa": "", "pos": "", "ex": "This blanket is warm.", "exUz": "Bu ko‘rpa issiq.", "id": "d6_20"}], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}, {"unit": "7-dars", "title": "There is / There are", "formula": "There is + a/an + Singular Noun | There are + Plural Noun", "steps": [{"step": "Qachon ishlatamiz?", "text": "Biror joyda biror narsa yoki shaxsning borligini (mavjudligini) aytish uchun ishlatiladi. Tarjimani odatda gap oxiridagi joy nomidan boshlagan ma’qul."}, {"step": "Formula", "text": "There is + a/an + Singular Noun | There are + Plural Noun"}, {"step": "Signal so‘zlar va joy ko‘makchilari", "text": "in (ichida), on (ustida), under (tagida), next to (yonida), near (yaqinida), some (darakda), any (inkor/so‘roqda)."}], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [{"type": "+", "en": "There is a book on the table.", "uz": "Stol ustida (bitta) kitob bor."}, {"type": "+", "en": "There is a big tree in the garden.", "uz": "Bog‘da katta daraxt bor."}, {"type": "+", "en": "There is some milk in the fridge.", "uz": "Muzlatkichda biroz sut bor."}, {"type": "+", "en": "There are five students in the room.", "uz": "Xonada beshta talaba bor."}, {"type": "+", "en": "There are many cars in the street.", "uz": "Ko‘chada ko‘p mashinalar bor."}, {"type": "+", "en": "There are two windows in my room.", "uz": "Xonamda ikkita deraza bor."}, {"type": "–", "en": "There isn’t a TV here.", "uz": "Bu yerda televizor yo‘q."}, {"type": "–", "en": "There isn’t any water.", "uz": "Umuman suv yo‘q."}, {"type": "?", "en": "Is there a bank near here?", "uz": "Yaqin atrofda bank bormi?"}, {"type": "?", "en": "Is there any sugar?", "uz": "Shakar bormi?"}], "quick3": [], "gapFill": [{"prompt": "There a big dog in the yard. (is / are / am)", "answer": ""}, {"prompt": "There four chairs in the kitchen. (is / are / have)", "answer": ""}, {"prompt": "there a supermarket here? (Is / Are / Do)", "answer": ""}, {"prompt": "There any apples on the plate. (isn’t / aren’t / don’t)", "answer": ""}, {"prompt": "There some water in the glass. (is / are / were)", "answer": ""}, {"prompt": "there many people outside? (Is / Are / Have)", "answer": ""}, {"prompt": "There a teacher in the classroom. (is / are / be)", "answer": ""}, {"prompt": "There seven days in a week. (is / are / has)", "answer": ""}, {"prompt": "There a lamp on my table. (isn’t / aren’t / not)", "answer": ""}, {"prompt": "there two beds in the room? (Is / Are / Does)", "answer": ""}], "errorFix": [{"wrong": "There is five books on the table.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "There are a big school here.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "There is a computer in my room.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Are there a doctor in the hospital?", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "There aren’t any milk in the cup.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "There are many students in the class.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Is there two cars in the garage?", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}], "words": [{"en": "Park", "uz": "Park", "ipa": "", "pos": "", "ex": "There is a park near here.", "exUz": "Yaqin atrofda park bor.", "id": "d7_1"}, {"en": "Street", "uz": "Ko'cha", "ipa": "", "pos": "", "ex": "There are cars in the street.", "exUz": "Ko‘chada mashinalar bor.", "id": "d7_2"}, {"en": "Shop", "uz": "Do'kon", "ipa": "", "pos": "", "ex": "There is a shop here.", "exUz": "Bu yerda do‘kon bor.", "id": "d7_3"}, {"en": "Hospital", "uz": "Kasalxona", "ipa": "", "pos": "", "ex": "There is a hospital in our town.", "exUz": "Shaharchamizda kasalxona bor.", "id": "d7_4"}, {"en": "School", "uz": "Maktab", "ipa": "", "pos": "", "ex": "There are two schools here.", "exUz": "Bu yerda ikkita maktab bor.", "id": "d7_5"}, {"en": "Bank", "uz": "Bank", "ipa": "", "pos": "", "ex": "Is there a bank nearby?", "exUz": "Yaqinda bank bormi?", "id": "d7_6"}, {"en": "Library", "uz": "Kutubxona", "ipa": "", "pos": "", "ex": "There is a library at school.", "exUz": "Maktabda kutubxona bor.", "id": "d7_7"}, {"en": "Restaurant", "uz": "Restoran", "ipa": "", "pos": "", "ex": "There is a good restaurant here.", "exUz": "Bu yerda yaxshi restoran bor.", "id": "d7_8"}, {"en": "Hotel", "uz": "Mehmonxona", "ipa": "", "pos": "", "ex": "There is a hotel near the station.", "exUz": "Bekat yonida mehmonxona bor.", "id": "d7_9"}, {"en": "Supermarket", "uz": "Supermarket", "ipa": "", "pos": "", "ex": "Is there a supermarket here?", "exUz": "Bu yerda supermarket bormi?", "id": "d7_10"}, {"en": "Bridge", "uz": "Ko'prik", "ipa": "", "pos": "", "ex": "There is a bridge over the water.", "exUz": "Suv ustida ko‘prik bor.", "id": "d7_11"}, {"en": "Tree", "uz": "Daraxt", "ipa": "", "pos": "", "ex": "There is a tree in the yard.", "exUz": "Hovlida daraxt bor.", "id": "d7_12"}, {"en": "River", "uz": "Daryo", "ipa": "", "pos": "", "ex": "There is a river near our village.", "exUz": "Qishlog‘imiz yonida daryo bor.", "id": "d7_13"}, {"en": "Mountain", "uz": "Tog'", "ipa": "", "pos": "", "ex": "There is a high mountain there.", "exUz": "U yerda baland tog‘ bor.", "id": "d7_14"}, {"en": "Garden", "uz": "Bog'", "ipa": "", "pos": "", "ex": "There are flowers in the garden.", "exUz": "Bog‘da gullar bor.", "id": "d7_15"}, {"en": "Beach", "uz": "Sohil", "ipa": "", "pos": "", "ex": "There are people on the beach.", "exUz": "Sohilda odamlar bor.", "id": "d7_16"}, {"en": "Airport", "uz": "Aeroport", "ipa": "", "pos": "", "ex": "There is an airport in Tashkent.", "exUz": "Toshkentda aeroport bor.", "id": "d7_17"}, {"en": "Station", "uz": "Bekat", "ipa": "", "pos": "", "ex": "There is a station near my house.", "exUz": "Uyim yonida bekat bor.", "id": "d7_18"}, {"en": "Museum", "uz": "Muzey", "ipa": "", "pos": "", "ex": "There is a museum in the city.", "exUz": "Shaharda muzey bor.", "id": "d7_19"}, {"en": "Pharmacy", "uz": "Dorixona", "ipa": "", "pos": "", "ex": "There is a pharmacy next to the bank.", "exUz": "Bank yonida dorixona bor.", "id": "d7_20"}], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}, {"unit": "8-dars", "title": "Have / Has", "formula": "I / You / We / They + have (got) | He / She / It + has (got)", "steps": [{"step": "Qachon ishlatamiz?", "text": "Biror shaxsda biror narsa borligini (egalikni), oila a’zolarini yoki tashqi ko‘rinishni ifodalash uchun ishlatiladi (Menda ... bor)."}, {"step": "Formula", "text": "I / You / We / They + have (got) | He / She / It + has (got)"}, {"step": "Muhim qoida!", "text": "So‘roq va inkor gapda does / doesn’t yordamchi fe’li ishlaganda, has fe’li o‘zining asl have holatiga qaytadi: He doesn’t have / Does she have?"}], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [{"type": "+", "en": "I have a new computer.", "uz": "Menda yangi kompyuter bor."}, {"type": "+", "en": "You have a nice smile.", "uz": "Senda chiroyli tabassum bor."}, {"type": "+", "en": "He has a fast car.", "uz": "Unda (o‘g‘il bolada) tez mashina bor."}, {"type": "+", "en": "She has blue eyes and long hair.", "uz": "Uning ko‘k ko‘zlari va uzun sochi bor."}, {"type": "+", "en": "It has four legs.", "uz": "Uning to‘rtta oyog‘i bor."}, {"type": "+", "en": "We have a big house.", "uz": "Bizning katta uyimiz bor."}, {"type": "–", "en": "I don’t have time.", "uz": "Menda vaqt yo‘q."}, {"type": "–", "en": "He doesn’t have a car.", "uz": "Unda mashina yo‘q."}, {"type": "?", "en": "Do you have a pen?", "uz": "Senda ruchka bormi?"}, {"type": "?", "en": "Does he have a brother?", "uz": "Uning akasi bormi?"}], "quick3": [], "gapFill": [{"prompt": "I two brothers. (have / has / am)", "answer": ""}, {"prompt": "Ali a new laptop. (have / has / is)", "answer": ""}, {"prompt": "We English lessons today. (have / has / are)", "answer": ""}, {"prompt": "Does she a car? (have / has / having)", "answer": ""}, {"prompt": "They don’t any money. (have / has / had)", "answer": ""}, {"prompt": "My dog a short tail. (have / has / is)", "answer": ""}, {"prompt": "you have a dictionary? (Do / Does / Are)", "answer": ""}, {"prompt": "He not have a job. (do / does / is)", "answer": ""}, {"prompt": "Mary and Anna nice bags. (have / has / is)", "answer": ""}, {"prompt": "he have a ticket? (Do / Does / Has)", "answer": ""}], "errorFix": [{"wrong": "He have a big house.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Does she has a brother?", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "We have many friends.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "I has a new bicycle.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "They doesn’t have a car.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "She has long black hair.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Do he have a computer?", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}], "words": [{"en": "Money", "uz": "Pul", "ipa": "", "pos": "", "ex": "I have some money.", "exUz": "Menda biroz pul bor.", "id": "d8_1"}, {"en": "Time", "uz": "Vaqt", "ipa": "", "pos": "", "ex": "We have time.", "exUz": "Bizda vaqt bor.", "id": "d8_2"}, {"en": "Question", "uz": "Savol", "ipa": "", "pos": "", "ex": "I have a question.", "exUz": "Savolim bor.", "id": "d8_3"}, {"en": "Advice", "uz": "Maslahat", "ipa": "", "pos": "", "ex": "She has good advice.", "exUz": "Unda yaxshi maslahat bor.", "id": "d8_4"}, {"en": "Experience", "uz": "Tajriba", "ipa": "", "pos": "", "ex": "He has a lot of experience.", "exUz": "Uning tajribasi katta.", "id": "d8_5"}, {"en": "Chance", "uz": "Imkoniyat", "ipa": "", "pos": "", "ex": "You have a chance.", "exUz": "Senda imkoniyat bor.", "id": "d8_6"}, {"en": "Habit", "uz": "Odat", "ipa": "", "pos": "", "ex": "She has a good habit.", "exUz": "Uning yaxshi odati bor.", "id": "d8_7"}, {"en": "Document", "uz": "Hujjat", "ipa": "", "pos": "", "ex": "I have the document.", "exUz": "Hujjat menda.", "id": "d8_8"}, {"en": "Ticket", "uz": "Chipta", "ipa": "", "pos": "", "ex": "Do you have a ticket?", "exUz": "Chiptang bormi?", "id": "d8_9"}, {"en": "Plan", "uz": "Reja", "ipa": "", "pos": "", "ex": "We have a plan.", "exUz": "Rejamiz bor.", "id": "d8_10"}, {"en": "Goal", "uz": "Maqsad", "ipa": "", "pos": "", "ex": "He has a clear goal.", "exUz": "Uning aniq maqsadi bor.", "id": "d8_11"}, {"en": "Reason", "uz": "Sabab", "ipa": "", "pos": "", "ex": "I have a reason.", "exUz": "Sababim bor.", "id": "d8_12"}, {"en": "Secret", "uz": "Sir", "ipa": "", "pos": "", "ex": "She has a secret.", "exUz": "Uning siri bor.", "id": "d8_13"}, {"en": "Mistake", "uz": "Xato", "ipa": "", "pos": "", "ex": "The text has one mistake.", "exUz": "Matnda bitta xato bor.", "id": "d8_14"}, {"en": "Power", "uz": "Kuch", "ipa": "", "pos": "", "ex": "Knowledge has great power.", "exUz": "Bilimning kuchi katta.", "id": "d8_15"}, {"en": "Energy", "uz": "Energiya", "ipa": "", "pos": "", "ex": "Children have a lot of energy.", "exUz": "Bolalarda energiya ko‘p.", "id": "d8_16"}, {"en": "Skill", "uz": "Ko'nikma", "ipa": "", "pos": "", "ex": "He has a useful skill.", "exUz": "Unda foydali ko‘nikma bor.", "id": "d8_17"}, {"en": "Vacation", "uz": "Ta'til", "ipa": "", "pos": "", "ex": "We have a vacation in summer.", "exUz": "Yozda ta’tilimiz bor.", "id": "d8_18"}, {"en": "Permission", "uz": "Ruxsat", "ipa": "", "pos": "", "ex": "I have permission to go.", "exUz": "Ketishga ruxsatim bor.", "id": "d8_19"}, {"en": "Idea", "uz": "Fikr", "ipa": "", "pos": "", "ex": "She has an idea.", "exUz": "Unda fikr bor.", "id": "d8_20"}], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}, {"unit": "9-dars", "title": "Articles (A, An, The)", "formula": "a + undosh tovush | an + unli tovush | the + aniq / yagona ot", "steps": [{"step": "Qachon ishlatamiz?", "text": "Otlarning noaniq (bitta qandaydir: a/an) yoki suhbatdoshga oldindan ma’lum, aniq hamda dunyoda yagona (o‘sha: the) ekanligini ko‘rsatish uchun ishlatiladi."}, {"step": "Formula", "text": "a + undosh tovush | an + unli tovush | the + aniq / yagona ot"}, {"step": "Qachon artikl qo‘yilmaydi? (Zero Article -)", "text": "Odam va shahar ismlari (Ali, Tashkent), fanlar (English, Math), sport turlari (football), ovqat mahalari (breakfast, lunch) va umumiy ma’nodagi ko‘plik/sanalmaydigan otlar oldidan artikl ishlatilmaydi."}], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [{"type": "+", "en": "sun) Inglizcha misol (English) O‘zbekcha tarjimasi (Uzbek) I am a student.", "uz": "Men talabaman. (Kasblar oldidan a/an)"}, {"type": "+", "en": "She is eating an apple.", "uz": "U (bitta) olma yeyapti."}, {"type": "+", "en": "He is an honest man.", "uz": "U halol inson."}, {"type": "+", "en": "I bought a car. The car is black.", "uz": "Men mashina oldim. (O‘sha) mashina qora."}, {"type": "+", "en": "The sun is shining in the sky.", "uz": "Osmonda quyosh charaqlayapti. (Yagona)"}, {"type": "+", "en": "Please close the door.", "uz": "Iltimos, eshikni yoping."}, {"type": "–", "en": "I don’t have a pen.", "uz": "Menda ruchka yo‘q."}, {"type": "–", "en": "This is not an orange.", "uz": "Bu apelsin emas."}, {"type": "?", "en": "Do you have an umbrella?", "uz": "Soyaboning bormi?"}, {"type": "?", "en": "Is he a doctor?", "uz": "U shifokormi?"}], "quick3": [], "gapFill": [{"prompt": "I bought new bag yesterday. (a / an / the)", "answer": ""}, {"prompt": "She is English teacher. (a / an / -)", "answer": ""}, {"prompt": "Look at moon! It is bright. (a / an / the)", "answer": ""}, {"prompt": "We live in Uzbekistan. (a / the / -)", "answer": ""}, {"prompt": "Wait for me for hour. (a / an / the)", "answer": ""}, {"prompt": "I have a cat. cat is white. (A / An / The)", "answer": ""}, {"prompt": "Boys like playing football. (a / the / -)", "answer": ""}, {"prompt": "Is there bank near here? (a / an / -)", "answer": ""}, {"prompt": "Tashkent is the capital city. (A / The / -)", "answer": ""}, {"prompt": "Can you pass me salt, please? (a / an / the)", "answer": ""}], "errorFix": [{"wrong": "My father is doctor.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "She ate a orange.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "The sky is blue today.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "I have a books in my bag.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "He plays the football every day.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Close the window, please.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "She is an university student.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}], "words": [], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}, {"unit": "10-dars", "title": "Can", "formula": "Subject + can + V1", "steps": [{"step": "Qachon ishlatamiz?", "text": "Biror ishni qila olish qobiliyatini, imkoniyatni yoki ruxsat so‘rashni (\"-a olmoq\", \"mumkinmi?\") ifodalash uchun ishlatiladi. Barcha shaxslar uchun bir xil (can + V1) qoladi."}, {"step": "Formula", "text": "Subject + can + V1"}, {"step": "Oltin qoida!", "text": "Can modal fe’lidan keyin hech qachon to yuklamasi ham, -s / -ing / -ed qo‘shimchalari ham qo‘shilmaydi! (Xato: He cans swims / I can to swim ➔ To‘g‘ri: He can swim)."}], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [{"type": "+", "en": "I can speak English.", "uz": "Men ingliz tilida gapira olaman."}, {"type": "+", "en": "You can swim very well.", "uz": "Sen juda yaxshi suza olasan."}, {"type": "+", "en": "He can drive a car.", "uz": "U mashina hayday oladi."}, {"type": "+", "en": "She can cook delicious food.", "uz": "U mazali ovqat pishira oladi."}, {"type": "+", "en": "A bird can fly high.", "uz": "Qush baland ucha oladi."}, {"type": "+", "en": "We can help you tomorrow.", "uz": "Biz senga ertaga yordam bera olamiz."}, {"type": "–", "en": "I can’t swim.", "uz": "Men suza olmayman."}, {"type": "–", "en": "He can’t speak French.", "uz": "U fransuzcha gapira olmaydi."}, {"type": "?", "en": "Can you help me?", "uz": "Menga yordam bera olasanmi?"}, {"type": "?", "en": "Can he ride a bike?", "uz": "U velosiped hayday oladimi?"}], "quick3": [], "gapFill": [{"prompt": "She can three languages. (speak / speaks / speaking)", "answer": ""}, {"prompt": "you play the piano? (Can / Do / Are)", "answer": ""}, {"prompt": "Babies read books. (can / can’t / aren’t)", "answer": ""}, {"prompt": "He can a horse. (ride / to ride / rides)", "answer": ""}, {"prompt": "Fish swim very well. (can / can’t / is)", "answer": ""}, {"prompt": "Can I your pen? (use / uses / to use)", "answer": ""}, {"prompt": "We see anything in the dark. (can / can’t / don’t)", "answer": ""}, {"prompt": "My grandmother can nice cakes. (make / makes / making)", "answer": ""}, {"prompt": "he fix this computer? (Can / Does / Is)", "answer": ""}, {"prompt": "Elephants jump. (can / cannot / doesn’t)", "answer": ""}], "errorFix": [{"wrong": "She cans speak English.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "I can to swim in the river.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Can you help me, please?", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "He don’t can drive a car.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "They can playing football.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Birds can fly in the sky.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Does she can cook dinner?", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}], "words": [{"en": "Swim", "uz": "Suzmoq", "ipa": "", "pos": "", "ex": "I can swim.", "exUz": "Men suza olaman.", "id": "d10_1"}, {"en": "Fly", "uz": "Uchmoq", "ipa": "", "pos": "", "ex": "Birds can fly.", "exUz": "Qushlar ucha oladi.", "id": "d10_2"}, {"en": "Run", "uz": "Yugurmoq", "ipa": "", "pos": "", "ex": "He can run fast.", "exUz": "U tez yugura oladi.", "id": "d10_3"}, {"en": "Jump", "uz": "Sakramoq", "ipa": "", "pos": "", "ex": "Cats can jump high.", "exUz": "Mushuklar baland sakray oladi.", "id": "d10_4"}, {"en": "Drive", "uz": "Haydamoq", "ipa": "", "pos": "", "ex": "My father can drive.", "exUz": "Otam mashina hayday oladi.", "id": "d10_5"}, {"en": "Cook", "uz": "Pishirmoq", "ipa": "", "pos": "", "ex": "She can cook well.", "exUz": "U yaxshi ovqat pishira oladi.", "id": "d10_6"}, {"en": "Sing", "uz": "Kuylamoq", "ipa": "", "pos": "", "ex": "Can you sing?", "exUz": "Kuylay olasanmi?", "id": "d10_7"}, {"en": "Dance", "uz": "Raqsga tushmoq", "ipa": "", "pos": "", "ex": "I can’t dance.", "exUz": "Men raqsga tusha olmayman.", "id": "d10_8"}, {"en": "Play", "uz": "O'ynamoq", "ipa": "", "pos": "", "ex": "They can play chess.", "exUz": "Ular shaxmat o‘ynay oladi.", "id": "d10_9"}, {"en": "Paint", "uz": "Bo'yamoq", "ipa": "", "pos": "", "ex": "He can paint walls.", "exUz": "U devor bo‘yay oladi.", "id": "d10_10"}, {"en": "Draw", "uz": "Chizmoq", "ipa": "", "pos": "", "ex": "I can draw a house.", "exUz": "Men uy chiza olaman.", "id": "d10_11"}, {"en": "Climb", "uz": "Tirashib chiqmoq", "ipa": "", "pos": "", "ex": "Monkeys can climb trees.", "exUz": "Maymunlar daraxtga chiqa oladi.", "id": "d10_12"}, {"en": "Skate", "uz": "Konkida uchmoq", "ipa": "", "pos": "", "ex": "Can you skate?", "exUz": "Konkida ucha olasanmi?", "id": "d10_13"}, {"en": "Code", "uz": "Kod yozmoq", "ipa": "", "pos": "", "ex": "She can code.", "exUz": "U kod yoza oladi.", "id": "d10_14"}, {"en": "Solve", "uz": "Yechmoq", "ipa": "", "pos": "", "ex": "We can solve this problem.", "exUz": "Biz bu muammoni yecha olamiz.", "id": "d10_15"}, {"en": "Translate", "uz": "Tarjima qilmoq", "ipa": "", "pos": "", "ex": "I can translate this text.", "exUz": "Men bu matnni tarjima qila olaman.", "id": "d10_16"}, {"en": "Calculate", "uz": "Hisoblamoq", "ipa": "", "pos": "", "ex": "He can calculate fast.", "exUz": "U tez hisoblay oladi.", "id": "d10_17"}, {"en": "Surf", "uz": "Sörfing qilmoq", "ipa": "", "pos": "", "ex": "They can surf.", "exUz": "Ular sörfing qila oladi.", "id": "d10_18"}, {"en": "Ski", "uz": "Chanada uchmoq", "ipa": "", "pos": "", "ex": "I can’t ski.", "exUz": "Men chang‘ida ucha olmayman.", "id": "d10_19"}, {"en": "Act", "uz": "Rol o'ynamoq", "ipa": "", "pos": "", "ex": "She can act very well.", "exUz": "U juda yaxshi rol o‘ynay oladi.", "id": "d10_20"}], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}, {"unit": "11-dars", "title": "Imperatives (Buyruq gaplar)", "formula": "Verb (V1) + Object! | Be + Adjective! | Let’s + V1", "steps": [{"step": "Qachon ishlatamiz?", "text": "Suhbatdoshga buyruq berish, iltimos qilish, maslahat yoki yo‘nalish ko‘rsatish uchun ishlatiladi. Bunday gaplarda Ega (You) aytilmaydi, gap to‘g‘ridan-to‘g‘ri fe’l (V1) bilan boshlanadi."}, {"step": "Formula", "text": "Verb (V1) + Object! | Be + Adjective! | Let’s + V1"}, {"step": "Muhim eslatma!", "text": "Sifatlar (happy, late, quiet, careful) bilan buyruq gap tuzganda oldiga albatta Be yoki Don’t be qo‘yiladi: Be happy! Don’t be sad!"}], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [{"type": "+", "en": "Open your books, please!", "uz": "Iltimos, kitoblaringizni oching!"}, {"type": "+", "en": "Listen to the teacher carefully.", "uz": "O‘qituvchini diqqat bilan tinglang."}, {"type": "+", "en": "Wash your hands before dinner.", "uz": "Ovqatdan oldin qo‘lingizni yuving."}, {"type": "+", "en": "Be quiet in the library!", "uz": "Kutubxonada tinch bo‘ling!"}, {"type": "+", "en": "Be careful! The floor is wet.", "uz": "Ehtiyot bo‘ling! Pol ho‘l."}, {"type": "+", "en": "Let’s go to the park!", "uz": "Keling, bog‘ga boraylik!"}, {"type": "–", "en": "Don’t touch my phone!", "uz": "Telefonimga tegmang!"}, {"type": "–", "en": "Don’t be late for class!", "uz": "Darsga kechikmang!"}, {"type": "?", "en": "Please, sit down.", "uz": "Iltimos, o‘tiring."}, {"type": "?", "en": "Help me, please.", "uz": "Menga yordam bering, iltimos."}], "quick3": [], "gapFill": [{"prompt": "the page 15. (Open / Opens / To open)", "answer": ""}, {"prompt": "drink cold water! (Don’t / Doesn’t / Not)", "answer": ""}, {"prompt": "polite to your parents. (Be / Is / Do)", "answer": ""}, {"prompt": "Let’s English together. (study / studies / to study)", "answer": ""}, {"prompt": "be afraid of mistakes! (Don’t / Aren’t / No)", "answer": ""}, {"prompt": "your room right now. (Clean / Cleans / Cleaning)", "answer": ""}, {"prompt": "Please, me with this bag. (help / helps / helping)", "answer": ""}, {"prompt": "talk during the lesson! (Don’t / Not / Isn’t)", "answer": ""}, {"prompt": "up! It is 7 o’clock. (Wake / Wakes / Waking)", "answer": ""}, {"prompt": "Let’s a taxi. (take / takes / taking)", "answer": ""}], "errorFix": [{"wrong": "Opens the window, please!", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Don’t late for school!", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Listen to me carefully.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Doesn’t touch that wire!", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Let’s to go home now.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Be careful on the road!", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "No smoke in this room!", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}], "words": [{"en": "Open", "uz": "Ochmoq", "ipa": "", "pos": "", "ex": "Open your book.", "exUz": "Kitobingizni oching.", "id": "d11_1"}, {"en": "Close", "uz": "Yopmoq", "ipa": "", "pos": "", "ex": "Close the window.", "exUz": "Derazani yoping.", "id": "d11_2"}, {"en": "Listen", "uz": "Tinglamoq", "ipa": "", "pos": "", "ex": "Listen to me.", "exUz": "Meni tinglang.", "id": "d11_3"}, {"en": "Look", "uz": "Qaramoq", "ipa": "", "pos": "", "ex": "Look at the board.", "exUz": "Doskaga qarang.", "id": "d11_4"}, {"en": "Read", "uz": "O'qimoq", "ipa": "", "pos": "", "ex": "Read the text.", "exUz": "Matnni o‘qing.", "id": "d11_5"}, {"en": "Write", "uz": "Yozmoq", "ipa": "", "pos": "", "ex": "Write your name.", "exUz": "Ismingizni yozing.", "id": "d11_6"}, {"en": "Speak", "uz": "Gapirmoq", "ipa": "", "pos": "", "ex": "Speak slowly, please.", "exUz": "Iltimos, sekin gapiring.", "id": "d11_7"}, {"en": "Stop", "uz": "To'xtamoq", "ipa": "", "pos": "", "ex": "Stop here.", "exUz": "Shu yerda to‘xtang.", "id": "d11_8"}, {"en": "Wait", "uz": "Kutmoq", "ipa": "", "pos": "", "ex": "Wait a minute.", "exUz": "Bir daqiqa kuting.", "id": "d11_9"}, {"en": "Sit", "uz": "O'tirmoq", "ipa": "", "pos": "", "ex": "Sit down, please.", "exUz": "O‘tiring, iltimos.", "id": "d11_10"}, {"en": "Stand", "uz": "Turmoq", "ipa": "", "pos": "", "ex": "Stand up.", "exUz": "O‘rningizdan turing.", "id": "d11_11"}, {"en": "Turn", "uz": "Burilmoq", "ipa": "", "pos": "", "ex": "Turn left.", "exUz": "Chapga buriling.", "id": "d11_12"}, {"en": "Clean", "uz": "Tozalamoq", "ipa": "", "pos": "", "ex": "Clean your room.", "exUz": "Xonangizni tozalang.", "id": "d11_13"}, {"en": "Wash", "uz": "Yuvmoq", "ipa": "", "pos": "", "ex": "Wash your hands.", "exUz": "Qo‘lingizni yuving.", "id": "d11_14"}, {"en": "Help", "uz": "Yordam bermoq", "ipa": "", "pos": "", "ex": "Help your friend.", "exUz": "Do‘stingizga yordam bering.", "id": "d11_15"}, {"en": "Give", "uz": "Bermoq", "ipa": "", "pos": "", "ex": "Give me the pen.", "exUz": "Menga ruchkani bering.", "id": "d11_16"}, {"en": "Take", "uz": "Olmoq", "ipa": "", "pos": "", "ex": "Take your bag.", "exUz": "Sumkangizni oling.", "id": "d11_17"}, {"en": "Bring", "uz": "Olib kelmoq", "ipa": "", "pos": "", "ex": "Bring some water.", "exUz": "Suv olib keling.", "id": "d11_18"}, {"en": "Show", "uz": "Ko'rsatmoq", "ipa": "", "pos": "", "ex": "Show me your homework.", "exUz": "Uy vazifangizni ko‘rsating.", "id": "d11_19"}, {"en": "Switch", "uz": "Bosmoq", "ipa": "", "pos": "", "ex": "Switch on the light.", "exUz": "Chiroqni yoqing.", "id": "d11_20"}], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}, {"unit": "12-dars", "title": "To be going to", "formula": "Subject + am / is / are + going to + V1", "steps": [{"step": "Qachon ishlatamiz?", "text": "Kelajakda biror ishni qilishni oldindan rejalashtirib, niyat qilib qo‘yganimizda (o‘zbek tilidagi \"- moqchi\" qo‘shimchasi) ishlatiladi."}, {"step": "Formula", "text": "Subject + am / is / are + going to + V1"}, {"step": "Signal so‘zlar (Kelasi zamon ko‘rsatkichlari)", "text": "tomorrow (ertaga), tonight (bu oqshom), next week / month / year (keyingi hafta/oy/yil), soon (tez orada), this weekend (shu dam olish kunlari)."}], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [{"type": "+", "en": "I am going to buy a new phone.", "uz": "Men yangi telefon sotib olmoqchiman."}, {"type": "+", "en": "You are going to pass the exam.", "uz": "Sen imtihondan o‘tmoqchisan (o‘tasan)."}, {"type": "+", "en": "He is going to visit his grandparents.", "uz": "U buvi-buvasini ko‘rgani bormoqchi."}, {"type": "+", "en": "She is going to cook palov tonight.", "uz": "U bu oqshom palov pishirmoqchi."}, {"type": "+", "en": "Look at the clouds! It is going to rain.", "uz": "Bulutlarga qara! Yomg‘ir yog‘moqchi (yog‘adi)."}, {"type": "+", "en": "We are going to learn English.", "uz": "Biz ingliz tilini o‘rganmoqchimiz."}, {"type": "–", "en": "I am not going to sleep.", "uz": "Men uxlamoqchi emasman."}, {"type": "–", "en": "He isn’t going to sell his car.", "uz": "U mashinasini sotmoqchi emas."}, {"type": "?", "en": "Are you going to study?", "uz": "Sen o‘qimoqchimisan?"}, {"type": "?", "en": "Is she going to call us?", "uz": "U bizga qo‘ng‘iroq qilmoqchimi?"}], "quick3": [], "gapFill": [{"prompt": "She going to visit London. (am / is / are)", "answer": ""}, {"prompt": "We are going watch a film. (to / for / at)", "answer": ""}, {"prompt": "They are going to football. (play / plays / playing)", "answer": ""}, {"prompt": "you going to call him? (Am / Is / Are)", "answer": ""}, {"prompt": "He is not to come today. (go / goes / going)", "answer": ""}, {"prompt": "I going to learn English fast. (am / is / are)", "answer": ""}, {"prompt": "Look! The bus is going to . (stop / stops / stopped)", "answer": ""}, {"prompt": "Ali going to buy a bike? (Is / Are / Does)", "answer": ""}, {"prompt": "My friends going to help me. (is / are / am)", "answer": ""}, {"prompt": "What are you going to tomorrow? (do / does / doing)", "answer": ""}], "errorFix": [{"wrong": "She is going buy a new dress.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "We is going to play football.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "I am going to visit my friend tomorrow.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "He is going to studies English.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Do you going to watch TV?", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "They are going to travel next week.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "It are going to rain soon.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}], "words": [], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}, {"unit": "13-dars", "title": "How many / How much", "formula": "How many + Plural Noun | How much + sanalmaydigan ot", "steps": [{"step": "Qachon ishlatamiz?", "text": "Narsalarning sonini yoki miqdorini so‘rashda ishlatiladi. How many + Ko‘plikdagi ot (Nechta?), How much + Sanalmaydigan ot (Qancha?). Bu so‘roq birikmalar avvalgi o‘tilgan there is/are, have/has, can, going to grammatikalari bilan birgalikda keladi."}, {"step": "Formula", "text": "How many + Plural Noun | How much + sanalmaydigan ot"}, {"step": "Sanalmaydigan otlar (Doim HOW MUCH va IS oladi!)", "text": "water (suv), milk (sut), tea (choy), sugar (shakar), salt (tuz), bread (non), meat (go‘sht), money (pul), time (vaqt), information (ma’lumot)."}], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [{"type": "+", "en": "There are five books.", "uz": "Beshta kitob bor."}, {"type": "+", "en": "I have a lot of friends.", "uz": "Ko‘p do‘stlarim bor."}, {"type": "+", "en": "She can speak three languages.", "uz": "U 3 ta tilda gapira oladi."}, {"type": "+", "en": "There is some water in the glass.", "uz": "Stakanda biroz suv bor."}, {"type": "–", "en": "There aren’t many chairs.", "uz": "Ko‘p stullar yo‘q."}, {"type": "–", "en": "I don’t have much money.", "uz": "Menda ko‘p pul yo‘q."}, {"type": "–", "en": "We don’t have much time.", "uz": "Bizda ko‘p vaqt yo‘q."}, {"type": "?", "en": "How many books are there on the desk?", "uz": "Parta ustida nechta kitob bor?"}, {"type": "?", "en": "How much water is there in the bottle?", "uz": "Idishda qancha suv bor?"}, {"type": "?", "en": "How many chairs are there in your room?", "uz": "Xonangda nechta stul bor?"}], "quick3": [], "gapFill": [{"prompt": "days are there in a week? (How many / How much)", "answer": ""}, {"prompt": "sugar is there in the tea? (How many / How much)", "answer": ""}, {"prompt": "sisters do you have? (How many / How much)", "answer": ""}, {"prompt": "bread are you going to buy? (How many / How much)", "answer": ""}, {"prompt": "How many languages you speak? (can / are / have)", "answer": ""}, {"prompt": "How much milk there in the fridge? (is / are / do)", "answer": ""}, {"prompt": "How many books she going to read? (is / are / can)", "answer": ""}, {"prompt": "money can you give me? (How many / How much)", "answer": ""}, {"prompt": "How many chairs there in the room? (is / are / has)", "answer": ""}, {"prompt": "coffee does he drink? (How many / How much)", "answer": ""}], "errorFix": [{"wrong": "How much apples do you have?", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "How many money is there in your bag?", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "How many friends do you have?", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "How many car can he drive?", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "How much milk are there in the cup?", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "How many books are you going to read?", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "How many time do we have?", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}], "words": [{"en": "Water", "uz": "Suv", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d13_1"}, {"en": "Milk", "uz": "Sut", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d13_2"}, {"en": "Sugar", "uz": "Shakar", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d13_3"}, {"en": "Salt", "uz": "Tuz", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d13_4"}, {"en": "Coffee", "uz": "Qahva", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d13_5"}, {"en": "Tea", "uz": "Choy", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d13_6"}, {"en": "Meat", "uz": "Go'sht", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d13_7"}, {"en": "Bread", "uz": "Non", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d13_8"}, {"en": "Cheese", "uz": "Pishloq", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d13_9"}, {"en": "Butter", "uz": "Sariyog'", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d13_10"}, {"en": "Oil", "uz": "Yog'", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d13_11"}, {"en": "Rice", "uz": "Guruch", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d13_12"}, {"en": "Flour", "uz": "Un", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d13_13"}, {"en": "Soup", "uz": "Sho'rva", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d13_14"}, {"en": "Juice", "uz": "Sharbat", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d13_15"}, {"en": "Honey", "uz": "Asal", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d13_16"}, {"en": "Paper", "uz": "Qog'oz", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d13_17"}, {"en": "Air", "uz": "Havo", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d13_18"}, {"en": "Music", "uz": "Musiqa", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d13_19"}, {"en": "Traffic", "uz": "Tirbandlik", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d13_20"}], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}, {"unit": "14-dars", "title": "good at / interested in / afraid of", "formula": "am / is / are + good at / interested in / afraid of + Noun / V-ing", "steps": [{"step": "Qachon ishlatamiz?", "text": "Insonning biror narsaga mahorati, qiziqishi yoki qo‘rquvini aytish uchun ishlatiladi: to be good at (...da yaxshi / usta bo‘lmoq), to be interested in (...ga qiziqmoq), to be afraid of (...dan qo‘rqmoq). Ulardan keyin Ot yoki fe’l kelsa V-ing qo‘shiladi!"}, {"step": "Formula", "text": "am / is / are + good at / interested in / afraid of + Noun / V-ing"}, {"step": "Qo‘shimcha foydali birikmalar", "text": "to be bad at (...da yomon bo‘lmoq), to be tired of (...dan charchamoq), to be proud of (...dan faxrlanmoq), to be famous for (...bilan mashhur bo‘lmoq)."}], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [{"type": "+", "en": "I am good at English.", "uz": "Men ingliz tilida yaxshiman (kuchliman)."}, {"type": "+", "en": "You are good at swimming.", "uz": "Sen suzishda ustasan."}, {"type": "+", "en": "He is interested in history.", "uz": "U tarixga qiziqadi."}, {"type": "+", "en": "She is interested in reading books.", "uz": "U kitob o‘qishga qiziqadi."}, {"type": "+", "en": "My cat is afraid of big dogs.", "uz": "Mushugim katta kuchuklardan qo‘rqadi."}, {"type": "+", "en": "We are good at playing chess.", "uz": "Biz shaxmat o‘ynashda yaxshimiz."}, {"type": "–", "en": "I am not good at cooking.", "uz": "Men ovqat qilishda usta emasman."}, {"type": "–", "en": "He isn’t interested in sport.", "uz": "U sportga qiziqmaydi."}, {"type": "?", "en": "Are you good at drawing?", "uz": "Rasm chizishda yaxshimisan?"}, {"type": "?", "en": "Is he interested in music?", "uz": "U musiqaga qiziqadimi?"}], "quick3": [], "gapFill": [{"prompt": "She is very good English. (at / in / of)", "answer": ""}, {"prompt": "I am interested history. (at / in / of)", "answer": ""}, {"prompt": "Little children are afraid the dark. (at / in / of)", "answer": ""}, {"prompt": "We are good at football. (play / plays / playing)", "answer": ""}, {"prompt": "He is interested in cars. (buy / buying / to buy)", "answer": ""}, {"prompt": "you afraid of spiders? (Are / Do / Have)", "answer": ""}, {"prompt": "Ali bad at drawing pictures. (is / are / can)", "answer": ""}, {"prompt": "They are afraid of late. (be / being / are)", "answer": ""}, {"prompt": "Samarkand is famous Registan. (at / in / for)", "answer": ""}, {"prompt": "My parents are proud me. (at / in / of)", "answer": ""}], "errorFix": [{"wrong": "He is good in speaking English.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "I am interested at history.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "She is good at cooking dinner.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "They are afraid from snakes.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "We are interested in read books.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "Are you afraid of the dark?", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}, {"wrong": "My friend good at playing football.", "correct": "", "hint": "Gap xato yoki to‘g‘ri ekanini aniqlang."}], "words": [], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}, {"unit": "15-dars", "title": "Present Simple (kundalik harakatlar) — lug‘at", "formula": "Material keyin qo‘shiladi", "steps": [], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [], "quick3": [], "gapFill": [], "errorFix": [], "words": [{"en": "Wake", "uz": "Uyg'onmoq", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d15_1"}, {"en": "Sleep", "uz": "Uxlamoq", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d15_2"}, {"en": "Work", "uz": "Ishlamoq", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d15_3"}, {"en": "Study", "uz": "Ta'lim olmoq", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d15_4"}, {"en": "Eat", "uz": "Yemoq", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d15_5"}, {"en": "Drink", "uz": "Ichmoq", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d15_6"}, {"en": "Walk", "uz": "Yurmoq", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d15_7"}, {"en": "Buy", "uz": "Sotib olmoq", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d15_8"}, {"en": "Sell", "uz": "Sotmoq", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d15_9"}, {"en": "Pay", "uz": "To'lamoq", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d15_10"}, {"en": "Cost", "uz": "Narxi turmoq", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d15_11"}, {"en": "Live", "uz": "Yashamoq", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d15_12"}, {"en": "Travel", "uz": "Sayohat qilmoq", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d15_13"}, {"en": "Meet", "uz": "Uchrashmoq", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d15_14"}, {"en": "Start", "uz": "Boshlamoq", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d15_15"}, {"en": "Finish", "uz": "Tugatmoq", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d15_16"}, {"en": "Understand", "uz": "Tushunmoq", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d15_17"}, {"en": "Remember", "uz": "Eslab qolmoq", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d15_18"}, {"en": "Forget", "uz": "Unutmoq", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d15_19"}, {"en": "Enjoy", "uz": "Zavqlanmoq", "ipa": "", "pos": "", "ex": "", "exUz": "", "id": "d15_20"}], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}, {"unit": "16-dars", "title": "Present Continuous — lug‘at", "formula": "Material keyin qo‘shiladi", "steps": [], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [], "quick3": [], "gapFill": [], "errorFix": [], "words": [{"en": "watch", "uz": "tomosha qilmoq", "ipa": "[voch]", "pos": "Verb", "ex": "", "exUz": "", "id": "d16_1"}, {"en": "cook", "uz": "ovqat pishirmoq", "ipa": "[kuk]", "pos": "Verb", "ex": "", "exUz": "", "id": "d16_2"}, {"en": "clean", "uz": "tozalamoq", "ipa": "[kliyn]", "pos": "Verb", "ex": "", "exUz": "", "id": "d16_3"}, {"en": "paint", "uz": "bo'yamoq / rasm chizmoq", "ipa": "[peynt]", "pos": "Verb", "ex": "", "exUz": "", "id": "d16_4"}, {"en": "carry", "uz": "ko'tarib yurmoq / tashimoq", "ipa": "[keri]", "pos": "Verb", "ex": "", "exUz": "", "id": "d16_5"}, {"en": "wash", "uz": "yuvmoq", "ipa": "[vosh]", "pos": "Verb", "ex": "", "exUz": "", "id": "d16_6"}, {"en": "wear", "uz": "kiyib turmoq / kiymoq", "ipa": "[veyr]", "pos": "Verb", "ex": "", "exUz": "", "id": "d16_7"}, {"en": "listen", "uz": "tinglamoq", "ipa": "[lisen]", "pos": "Verb", "ex": "", "exUz": "", "id": "d16_8"}, {"en": "explain", "uz": "tushuntirmoq", "ipa": "[ikspleyn]", "pos": "Verb", "ex": "", "exUz": "", "id": "d16_9"}, {"en": "hurry", "uz": "shoshilmoq", "ipa": "[hari]", "pos": "Verb", "ex": "", "exUz": "", "id": "d16_10"}, {"en": "busy", "uz": "band", "ipa": "[bizi]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d16_11"}, {"en": "noisy", "uz": "shovqinli", "ipa": "[noyzi]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d16_12"}, {"en": "careful", "uz": "ehtiyotkor", "ipa": "[keyrful]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d16_13"}, {"en": "ready", "uz": "tayyor", "ipa": "[redi]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d16_14"}, {"en": "awake", "uz": "uyg'oq", "ipa": "[aveyk]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d16_15"}, {"en": "kitchen", "uz": "oshxona", "ipa": "[kichen]", "pos": "Noun", "ex": "", "exUz": "", "id": "d16_16"}, {"en": "umbrella", "uz": "soyabon", "ipa": "[ambrela]", "pos": "Noun", "ex": "", "exUz": "", "id": "d16_17"}, {"en": "noise", "uz": "shovqin", "ipa": "[noyz]", "pos": "Noun", "ex": "", "exUz": "", "id": "d16_18"}, {"en": "screen", "uz": "ekran", "ipa": "[skriyn]", "pos": "Noun", "ex": "", "exUz": "", "id": "d16_19"}, {"en": "clothes", "uz": "kiyimlar", "ipa": "[klouz]", "pos": "Noun", "ex": "", "exUz": "", "id": "d16_20"}], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}, {"unit": "17-dars", "title": "Present Simple — lug‘at", "formula": "Material keyin qo‘shiladi", "steps": [], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [], "quick3": [], "gapFill": [], "errorFix": [], "words": [{"en": "wake", "uz": "uyg'onmoq", "ipa": "[veyk]", "pos": "Verb", "ex": "", "exUz": "", "id": "d17_1"}, {"en": "work", "uz": "ishlamoq", "ipa": "[vork]", "pos": "Verb", "ex": "", "exUz": "", "id": "d17_2"}, {"en": "study", "uz": "o'qimoq / tahsil olmoq", "ipa": "[stadi]", "pos": "Verb", "ex": "", "exUz": "", "id": "d17_3"}, {"en": "teach", "uz": "o'qitmoq / dars bermoq", "ipa": "[tiych]", "pos": "Verb", "ex": "", "exUz": "", "id": "d17_4"}, {"en": "prefer", "uz": "afzal ko'rmoq", "ipa": "[prifor]", "pos": "Verb", "ex": "", "exUz": "", "id": "d17_5"}, {"en": "believe", "uz": "ishonmoq", "ipa": "[biliyv]", "pos": "Verb", "ex": "", "exUz": "", "id": "d17_6"}, {"en": "need", "uz": "muhtoj bo'lmoq", "ipa": "[niyd]", "pos": "Verb", "ex": "", "exUz": "", "id": "d17_7"}, {"en": "respect", "uz": "hurmat qilmoq", "ipa": "[rispekt]", "pos": "Verb", "ex": "", "exUz": "", "id": "d17_8"}, {"en": "manage", "uz": "boshqarmoq", "ipa": "[menij]", "pos": "Verb", "ex": "", "exUz": "", "id": "d17_9"}, {"en": "follow", "uz": "amal qilmoq / kuzatmoq", "ipa": "[folou]", "pos": "Verb", "ex": "", "exUz": "", "id": "d17_10"}, {"en": "daily", "uz": "kundalik", "ipa": "[deyli]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d17_11"}, {"en": "useful", "uz": "foydali", "ipa": "[yusful]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d17_12"}, {"en": "punctual", "uz": "vaqtiga aniq / intizomli", "ipa": "[pankchual]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d17_13"}, {"en": "common", "uz": "odatiy / keng tarqalgan", "ipa": "[komon]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d17_14"}, {"en": "healthy", "uz": "sog'lom", "ipa": "[helsi]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d17_15"}, {"en": "habit", "uz": "odat", "ipa": "[hebit]", "pos": "Noun", "ex": "", "exUz": "", "id": "d17_16"}, {"en": "schedule", "uz": "jadval / kun tartibi", "ipa": "[skedyul]", "pos": "Noun", "ex": "", "exUz": "", "id": "d17_17"}, {"en": "office", "uz": "idora / ofis", "ipa": "[ofis]", "pos": "Noun", "ex": "", "exUz": "", "id": "d17_18"}, {"en": "breakfast", "uz": "nonushta", "ipa": "[brekfast]", "pos": "Noun", "ex": "", "exUz": "", "id": "d17_19"}, {"en": "rule", "uz": "qoida", "ipa": "[rul]", "pos": "Noun", "ex": "", "exUz": "", "id": "d17_20"}], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}, {"unit": "18-dars", "title": "Past Simple — lug‘at", "formula": "Material keyin qo‘shiladi", "steps": [], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [], "quick3": [], "gapFill": [], "errorFix": [], "words": [{"en": "visit", "uz": "tashrif buyurmoq", "ipa": "[vizit]", "pos": "Verb", "ex": "", "exUz": "", "id": "d18_1"}, {"en": "buy", "uz": "sotib olmoq", "ipa": "[bay]", "pos": "Verb", "ex": "", "exUz": "", "id": "d18_2"}, {"en": "arrive", "uz": "yetib kelmoq", "ipa": "[arayv]", "pos": "Verb", "ex": "", "exUz": "", "id": "d18_3"}, {"en": "decide", "uz": "qaror qilmoq", "ipa": "[disayd]", "pos": "Verb", "ex": "", "exUz": "", "id": "d18_4"}, {"en": "forget", "uz": "unutmoq", "ipa": "[forget]", "pos": "Verb", "ex": "", "exUz": "", "id": "d18_5"}, {"en": "choose", "uz": "tanlamoq", "ipa": "[chuz]", "pos": "Verb", "ex": "", "exUz": "", "id": "d18_6"}, {"en": "lose", "uz": "yo'qotmoq", "ipa": "[luz]", "pos": "Verb", "ex": "", "exUz": "", "id": "d18_7"}, {"en": "build", "uz": "qurmoq", "ipa": "[bild]", "pos": "Verb", "ex": "", "exUz": "", "id": "d18_8"}, {"en": "invite", "uz": "taklif qilmoq", "ipa": "[invayt]", "pos": "Verb", "ex": "", "exUz": "", "id": "d18_9"}, {"en": "finish", "uz": "tugatmoq", "ipa": "[finish]", "pos": "Verb", "ex": "", "exUz": "", "id": "d18_10"}, {"en": "ancient", "uz": "qadimiy", "ipa": "[eynshent]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d18_11"}, {"en": "memorable", "uz": "unutilmas", "ipa": "[memorabl]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d18_12"}, {"en": "exhausted", "uz": "juda charchagan", "ipa": "[igzostid]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d18_13"}, {"en": "successful", "uz": "muvaffaqiyatli", "ipa": "[saksesful]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d18_14"}, {"en": "unexpected", "uz": "kutilmagan", "ipa": "[anikspektid]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d18_15"}, {"en": "journey", "uz": "sayohat / safar", "ipa": "[jorni]", "pos": "Noun", "ex": "", "exUz": "", "id": "d18_16"}, {"en": "gift", "uz": "sovg'a", "ipa": "[gift]", "pos": "Noun", "ex": "", "exUz": "", "id": "d18_17"}, {"en": "ticket", "uz": "chipta", "ipa": "[tikit]", "pos": "Noun", "ex": "", "exUz": "", "id": "d18_18"}, {"en": "memory", "uz": "xotira", "ipa": "[memori]", "pos": "Noun", "ex": "", "exUz": "", "id": "d18_19"}, {"en": "result", "uz": "natija", "ipa": "[rizalt]", "pos": "Noun", "ex": "", "exUz": "", "id": "d18_20"}], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}, {"unit": "19-dars", "title": "Past Continuous — lug‘at", "formula": "Material keyin qo‘shiladi", "steps": [], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [], "quick3": [], "gapFill": [], "errorFix": [], "words": [{"en": "drive", "uz": "mashina haydamoq", "ipa": "[drayv]", "pos": "Verb", "ex": "", "exUz": "", "id": "d19_1"}, {"en": "wait", "uz": "kutmoq", "ipa": "[veyt]", "pos": "Verb", "ex": "", "exUz": "", "id": "d19_2"}, {"en": "sleep", "uz": "uxlamoq", "ipa": "[sliyp]", "pos": "Verb", "ex": "", "exUz": "", "id": "d19_3"}, {"en": "rain", "uz": "yomg'ir yog'moq", "ipa": "[reyn]", "pos": "Verb", "ex": "", "exUz": "", "id": "d19_4"}, {"en": "shine", "uz": "charaqlamoq / nur sochmoq", "ipa": "[shayn]", "pos": "Verb", "ex": "", "exUz": "", "id": "d19_5"}, {"en": "bark", "uz": "vovullamoq", "ipa": "[bark]", "pos": "Verb", "ex": "", "exUz": "", "id": "d19_6"}, {"en": "pour", "uz": "quymoq", "ipa": "[por]", "pos": "Verb", "ex": "", "exUz": "", "id": "d19_7"}, {"en": "sweep", "uz": "supurmoq", "ipa": "[sviyp]", "pos": "Verb", "ex": "", "exUz": "", "id": "d19_8"}, {"en": "repair", "uz": "ta'mirlamoq", "ipa": "[ripeyr]", "pos": "Verb", "ex": "", "exUz": "", "id": "d19_9"}, {"en": "discuss", "uz": "muhokama qilmoq", "ipa": "[diskas]", "pos": "Verb", "ex": "", "exUz": "", "id": "d19_10"}, {"en": "dark", "uz": "qorong'i", "ipa": "[dark]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d19_11"}, {"en": "crowded", "uz": "gavjum", "ipa": "[kraudid]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d19_12"}, {"en": "silent", "uz": "jimjit / sokin", "ipa": "[saylent]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d19_13"}, {"en": "stormy", "uz": "bo'ronli", "ipa": "[stormi]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d19_14"}, {"en": "peaceful", "uz": "tinch / osoyishta", "ipa": "[piysful]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d19_15"}, {"en": "traffic", "uz": "yo'l harakati / tirbandlik", "ipa": "[trefik]", "pos": "Noun", "ex": "", "exUz": "", "id": "d19_16"}, {"en": "evening", "uz": "kechqurun / oqshom", "ipa": "[iyvning]", "pos": "Noun", "ex": "", "exUz": "", "id": "d19_17"}, {"en": "river", "uz": "daryo", "ipa": "[river]", "pos": "Noun", "ex": "", "exUz": "", "id": "d19_18"}, {"en": "neighbor", "uz": "qo'shni", "ipa": "[neybor]", "pos": "Noun", "ex": "", "exUz": "", "id": "d19_19"}, {"en": "thunder", "uz": "momaqaldiroq", "ipa": "[sander]", "pos": "Noun", "ex": "", "exUz": "", "id": "d19_20"}], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}, {"unit": "20-dars", "title": "Future Simple — lug‘at", "formula": "Material keyin qo‘shiladi", "steps": [], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [], "quick3": [], "gapFill": [], "errorFix": [], "words": [{"en": "travel", "uz": "sayohat qilmoq", "ipa": "[trevel]", "pos": "Verb", "ex": "", "exUz": "", "id": "d20_1"}, {"en": "promise", "uz": "va'da bermoq", "ipa": "[promis]", "pos": "Verb", "ex": "", "exUz": "", "id": "d20_2"}, {"en": "achieve", "uz": "erishmoq", "ipa": "[achiyv]", "pos": "Verb", "ex": "", "exUz": "", "id": "d20_3"}, {"en": "support", "uz": "qo'llab-quvvatlamoq", "ipa": "[saport]", "pos": "Verb", "ex": "", "exUz": "", "id": "d20_4"}, {"en": "organize", "uz": "tashkil qilmoq", "ipa": "[organayz]", "pos": "Verb", "ex": "", "exUz": "", "id": "d20_5"}, {"en": "create", "uz": "yaratmoq", "ipa": "[krieyt]", "pos": "Verb", "ex": "", "exUz": "", "id": "d20_6"}, {"en": "celebrate", "uz": "nishonlamoq", "ipa": "[selibreyt]", "pos": "Verb", "ex": "", "exUz": "", "id": "d20_7"}, {"en": "deliver", "uz": "yetkazib bermoq", "ipa": "[diliver]", "pos": "Verb", "ex": "", "exUz": "", "id": "d20_8"}, {"en": "announce", "uz": "e'lon qilmoq", "ipa": "[anauns]", "pos": "Verb", "ex": "", "exUz": "", "id": "d20_9"}, {"en": "succeed", "uz": "muvaffaqiyat qozonmoq", "ipa": "[saksiyd]", "pos": "Verb", "ex": "", "exUz": "", "id": "d20_10"}, {"en": "bright", "uz": "yorqin / porloq", "ipa": "[brayt]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d20_11"}, {"en": "confident", "uz": "o'ziga ishongan", "ipa": "[konfident]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d20_12"}, {"en": "ambitious", "uz": "intiluvchan / katta maqsadli", "ipa": "[embishis]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d20_13"}, {"en": "possible", "uz": "mumkin / imkoni bor", "ipa": "[posibl]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d20_14"}, {"en": "exciting", "uz": "hayajonli / zavqli", "ipa": "[iksayting]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d20_15"}, {"en": "goal", "uz": "maqsad", "ipa": "[goul]", "pos": "Noun", "ex": "", "exUz": "", "id": "d20_16"}, {"en": "plan", "uz": "reja", "ipa": "[plen]", "pos": "Noun", "ex": "", "exUz": "", "id": "d20_17"}, {"en": "opportunity", "uz": "imkoniyat", "ipa": "[oportyuniti]", "pos": "Noun", "ex": "", "exUz": "", "id": "d20_18"}, {"en": "dream", "uz": "orzu", "ipa": "[driym]", "pos": "Noun", "ex": "", "exUz": "", "id": "d20_19"}, {"en": "future", "uz": "kelajak", "ipa": "[fyucher]", "pos": "Noun", "ex": "", "exUz": "", "id": "d20_20"}], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}, {"unit": "21-dars", "title": "Present Perfect — lug‘at", "formula": "Material keyin qo‘shiladi", "steps": [], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [], "quick3": [], "gapFill": [], "errorFix": [], "words": [{"en": "complete", "uz": "yakunlamoq / bajarmoq", "ipa": "[kompliyt]", "pos": "Verb", "ex": "", "exUz": "", "id": "d21_1"}, {"en": "discover", "uz": "kashf qilmoq", "ipa": "[diskaver]", "pos": "Verb", "ex": "", "exUz": "", "id": "d21_2"}, {"en": "improve", "uz": "yaxshilamoq / rivojlantirmoq", "ipa": "[impruv]", "pos": "Verb", "ex": "", "exUz": "", "id": "d21_3"}, {"en": "solve", "uz": "hal qilmoq / yechmoq", "ipa": "[solv]", "pos": "Verb", "ex": "", "exUz": "", "id": "d21_4"}, {"en": "receive", "uz": "qabul qilmoq / olmoq", "ipa": "[risiyv]", "pos": "Verb", "ex": "", "exUz": "", "id": "d21_5"}, {"en": "publish", "uz": "nashr qilmoq", "ipa": "[pablish]", "pos": "Verb", "ex": "", "exUz": "", "id": "d21_6"}, {"en": "reach", "uz": "yetib bormoq / erishmoq", "ipa": "[riych]", "pos": "Verb", "ex": "", "exUz": "", "id": "d21_7"}, {"en": "graduate", "uz": "bitirmoq (o'qishni)", "ipa": "[grejueyt]", "pos": "Verb", "ex": "", "exUz": "", "id": "d21_8"}, {"en": "experience", "uz": "boshdan kechirmoq", "ipa": "[ikspiriens]", "pos": "Verb", "ex": "", "exUz": "", "id": "d21_9"}, {"en": "earn", "uz": "ishlab topmoq", "ipa": "[orn]", "pos": "Verb", "ex": "", "exUz": "", "id": "d21_10"}, {"en": "proud", "uz": "faxrlangan / g'ururlangan", "ipa": "[praud]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d21_11"}, {"en": "recent", "uz": "yaqinda bo'lgan / yangi", "ipa": "[riysent]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d21_12"}, {"en": "experienced", "uz": "tajribali", "ipa": "[ikspirienst]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d21_13"}, {"en": "satisfied", "uz": "mamnun / qoniqqan", "ipa": "[setisfayd]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d21_14"}, {"en": "available", "uz": "mavjud / tayyor", "ipa": "[aveylabl]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d21_15"}, {"en": "achievement", "uz": "yutuq", "ipa": "[achiyvment]", "pos": "Noun", "ex": "", "exUz": "", "id": "d21_16"}, {"en": "certificate", "uz": "sertifikat / guvohnoma", "ipa": "[sertifikit]", "pos": "Noun", "ex": "", "exUz": "", "id": "d21_17"}, {"en": "skill", "uz": "ko'nikma / mahorat", "ipa": "[skil]", "pos": "Noun", "ex": "", "exUz": "", "id": "d21_18"}, {"en": "progress", "uz": "taraqqiyot / o'sish", "ipa": "[progres]", "pos": "Noun", "ex": "", "exUz": "", "id": "d21_19"}, {"en": "prize", "uz": "mukofot / sovrin", "ipa": "[prayz]", "pos": "Noun", "ex": "", "exUz": "", "id": "d21_20"}], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}, {"unit": "22-dars", "title": "Present Perfect Continuous — lug‘at", "formula": "Material keyin qo‘shiladi", "steps": [], "videoUz": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "videoEn": {"title": "Video keyin qo‘shiladi", "embedId": "", "url": ""}, "examples10": [], "quick3": [], "gapFill": [], "errorFix": [], "words": [{"en": "practice", "uz": "mashq qilmoq", "ipa": "[prektis]", "pos": "Verb", "ex": "", "exUz": "", "id": "d22_1"}, {"en": "save", "uz": "tejamoq / yig'moq", "ipa": "[seyv]", "pos": "Verb", "ex": "", "exUz": "", "id": "d22_2"}, {"en": "search", "uz": "qidirmoq / izlamoq", "ipa": "[sorch]", "pos": "Verb", "ex": "", "exUz": "", "id": "d22_3"}, {"en": "train", "uz": "shug'ullanmoq / tayyorlamoq", "ipa": "[treyn]", "pos": "Verb", "ex": "", "exUz": "", "id": "d22_4"}, {"en": "develop", "uz": "rivojlantirmoq", "ipa": "[divelop]", "pos": "Verb", "ex": "", "exUz": "", "id": "d22_5"}, {"en": "prepare", "uz": "tayyorlanmoq", "ipa": "[pripeyr]", "pos": "Verb", "ex": "", "exUz": "", "id": "d22_6"}, {"en": "collect", "uz": "to'plamoq / yig'moq", "ipa": "[kolekt]", "pos": "Verb", "ex": "", "exUz": "", "id": "d22_7"}, {"en": "research", "uz": "tadqiqot qilmoq", "ipa": "[risorch]", "pos": "Verb", "ex": "", "exUz": "", "id": "d22_8"}, {"en": "grow", "uz": "o'smoq / ulg'aymoq", "ipa": "[grou]", "pos": "Verb", "ex": "", "exUz": "", "id": "d22_9"}, {"en": "struggle", "uz": "kurashmoq / qiynalmoq", "ipa": "[stragl]", "pos": "Verb", "ex": "", "exUz": "", "id": "d22_10"}, {"en": "patient", "uz": "sabrli", "ipa": "[peyshent]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d22_11"}, {"en": "tired", "uz": "charchagan", "ipa": "[tayrd]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d22_12"}, {"en": "persistent", "uz": "qat'iyatli / tirishqoq", "ipa": "[persistent]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d22_13"}, {"en": "consistent", "uz": "izchil / muntazam", "ipa": "[konsistent]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d22_14"}, {"en": "dedicated", "uz": "fidoyi / bag'ishlangan", "ipa": "[dedikeytid]", "pos": "Adjective", "ex": "", "exUz": "", "id": "d22_15"}, {"en": "effort", "uz": "harakat / sa'y-harakat", "ipa": "[efort]", "pos": "Noun", "ex": "", "exUz": "", "id": "d22_16"}, {"en": "duration", "uz": "davomiylik / muddat", "ipa": "[dyureyshn]", "pos": "Noun", "ex": "", "exUz": "", "id": "d22_17"}, {"en": "project", "uz": "loyiha", "ipa": "[projekt]", "pos": "Noun", "ex": "", "exUz": "", "id": "d22_18"}, {"en": "patience", "uz": "sabr-toqat", "ipa": "[peyshns]", "pos": "Noun", "ex": "", "exUz": "", "id": "d22_19"}, {"en": "decade", "uz": "o'n yillik", "ipa": "[dekeyd]", "pos": "Noun", "ex": "", "exUz": "", "id": "d22_20"}], "reading": {"title": "Material keyin qo‘shiladi", "paragraphs": [], "glossary": [], "questions": []}, "listening": {"title": "Material keyin qo‘shiladi", "scriptEn": "", "scriptUz": "", "questions": []}, "writing": {"title": "Material keyin qo‘shiladi", "desc": "", "model": "", "keywords": []}, "speaking": []}];
+        function getLessonForDay(day) {
+            const d = Math.max(1, Math.min(22, Number(day) || 1));
+            return { day: d, ...LESSONS[d - 1] };
+        }
+
+        // =========================================================================
+        // 2. STATE & STORAGE
+        // =========================================================================
+        const STORAGE_KEY = 'claudeA1TeacherWorkspace_v2';
+        let state = {
+            currentDay: 1,
+            wordStatus: {}, // { "d1_1": "yellow" | "green" }
+            quick3Scores: {}, // { "1": 3 }
+            writingTexts: {}, // { "1": "..." }
+            completedSkills: {} // { "1_reading": true, ... }
+        };
+
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) state = { ...state, ...JSON.parse(saved) };
+        } catch (e) {}
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+            updateHeaderCounts();
+        }
+
+        let currentVideoLang = 'uz';
+        let vocabMode = 'cards';
+        let vocabFilter = 'all';
+        let fcIndex = 0;
+        let mediaRecorder = null;
+        let audioChunks = [];
+
+        // =========================================================================
+        // 3. SPEECH & TOAST HELPERS
+        // =========================================================================
+        function speak(text, rate = 0.92) {
+            try {
+                if (!('speechSynthesis' in window)) {
+                    showToast("Brauzer audio talaffuzni qo'llab-quvvatlamaydi.");
+                    return;
+                }
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'en-US';
+                u.rate = rate;
+                window.speechSynthesis.speak(u);
+            } catch (e) {}
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            el.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(window.__toastT);
+            window.__toastT = setTimeout(() => {
+                el.classList.add('translate-y-24', 'opacity-0');
+            }, 2600);
+        }
+
+        // =========================================================================
+        // 4. NAVIGATION & DAY SWITCHING
+        // =========================================================================
+        function initDaySelector() {
+            const sel = document.getElementById('day-selector');
+            let html = '';
+            for (let d = 1; d <= 22; d++) {
+                html += `<option value="${d}">${d}-dars (A1)</option>`;
+            }
+            sel.innerHTML = html;
+        }
+
+        function changeDay(delta) {
+            const next = Math.max(1, Math.min(22, state.currentDay + delta));
+            selectDay(next);
+        }
+
+        function selectDay(day) {
+            state.currentDay = Math.max(1, Math.min(22, Number(day) || 1));
+            document.getElementById('day-selector').value = String(state.currentDay);
+            fcIndex = 0;
+            saveState();
+            renderAllSectionsForDay(state.currentDay);
+        }
+
+        function switchSkillTab(tab) {
+            ['grammar', 'vocab', 'reading', 'listening', 'writing', 'speaking'].forEach(t => {
+                const panel = document.getElementById(`panel-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tab) {
+                    panel.classList.remove('hidden');
+                    btn.classList.add('border-terracotta', 'text-terracotta', 'font-bold');
+                    btn.classList.remove('border-transparent', 'text-muted', 'font-medium');
+                } else {
+                    panel.classList.add('hidden');
+                    btn.classList.remove('border-terracotta', 'text-terracotta', 'font-bold');
+                    btn.classList.add('border-transparent', 'text-muted', 'font-medium');
+                }
+            });
+        }
+
+        function updateHeaderCounts() {
+            const statuses = Object.values(state.wordStatus);
+            const yellowCount = statuses.filter(s => s === 'yellow').length;
+            const greenCount = statuses.filter(s => s === 'green').length;
+            document.getElementById('hdr-yellow-count').textContent = yellowCount;
+            document.getElementById('hdr-green-count').textContent = greenCount;
+        }
+
+        // =========================================================================
+        // 5. RENDER ALL SECTIONS FOR CURRENT DAY
+        // =========================================================================
+        function renderAllSectionsForDay(day) {
+            const lesson = getLessonForDay(day);
+            window.__currentLesson = lesson;
+
+            // --- TAB 1: GRAMMAR, VIDEOS, 3-QUIZ, 10 EXAMPLES, MURPHY ---
+            document.getElementById('g-day-badge').textContent = `${day}-DARS • A1 POYDEVOR`;
+            document.getElementById('g-murphy-unit').textContent = lesson.unit;
+            document.getElementById('g-title').textContent = lesson.title;
+            document.getElementById('g-formula').textContent = lesson.formula;
+
+            document.getElementById('g-simple-steps').innerHTML = lesson.steps.map(s => `
+                <div class="p-4 rounded-2xl bg-paper border border-borderwarm space-y-1.5">
+                    <div class="text-xs font-bold text-terracotta">${s.step}</div>
+                    <p class="text-xs sm:text-sm text-ink leading-relaxed">${s.text}</p>
+                </div>
+            `).join('');
+
+            // Video Player Setup
+            document.getElementById('video-uz-title').textContent = lesson.videoUz.title;
+            document.getElementById('video-uz-link').href = lesson.videoUz.url;
+            document.getElementById('video-en-title').textContent = lesson.videoEn.title;
+            document.getElementById('video-en-link').href = lesson.videoEn.url;
+            switchVideoSource(currentVideoLang);
+
+            // 3-Question Daily Quick Check
+            window.__quick3Answers = {};
+            const prevScore = state.quick3Scores[String(day)];
+            document.getElementById('quick3-badge').textContent = prevScore !== undefined ? `Natija: ${prevScore} / 3` : 'Natija: 0 / 3';
+
+            document.getElementById('quick3-container').innerHTML = lesson.quick3.map((qItem, qIdx) => `
+                <div class="p-4 rounded-2xl bg-paper border border-borderwarm flex flex-col justify-between gap-3">
+                    <p class="text-xs sm:text-sm font-bold text-ink">${qIdx + 1}. ${qItem.q}</p>
+                    <div class="space-y-1.5">
+                        ${qItem.opts.map((opt, oIdx) => `
+                            <button type="button" id="q3-${qIdx}-${oIdx}" onclick="selectQuick3Option(${qIdx}, ${oIdx})" class="w-full text-left px-3 py-2 rounded-xl bg-surface border border-borderwarm hover:border-terracotta text-xs font-semibold transition">
+                                ${String.fromCharCode(65 + oIdx)}) ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <p id="q3-exp-${qIdx}" class="hidden text-[11px] leading-relaxed p-2.5 rounded-xl bg-surface border border-borderwarm"></p>
+                </div>
+            `).join('');
+
+            // 10 Practical Examples (Red Murphy Style)
+            document.getElementById('ten-examples-list').innerHTML = lesson.examples10.map((ex, i) => {
+                const badgeCls = ex.type === '+'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : ex.type === '–'
+                        ? 'bg-rose-50 text-rose-700 border-rose-200'
+                        : 'bg-amber-50 text-amber-800 border-amber-200';
+                return `
+                    <div class="p-3.5 rounded-2xl bg-paper border border-borderwarm flex items-center justify-between gap-3">
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-6 h-6 rounded-lg border ${badgeCls} text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                                ${ex.type}
+                            </span>
+                            <div>
+                                <div class="text-xs sm:text-sm font-bold text-ink">${i + 1}. ${ex.en}</div>
+                                <div class="text-xs text-muted mt-0.5">${ex.uz}</div>
+                            </div>
+                        </div>
+                        <button type="button" onclick="speak('${ex.en.replace(/'/g, "\\'")}')" class="w-8 h-8 rounded-xl bg-surface border border-borderwarm hover:border-terracotta text-terracotta flex items-center justify-center shrink-0 transition" title="Eshitish">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            // Murphy Gap Fill
+            document.getElementById('murphy-gap-list').innerHTML = lesson.gapFill.map((g, idx) => `
+                <div class="p-3.5 rounded-2xl bg-paper border border-borderwarm space-y-2">
+                    <div class="text-xs sm:text-sm font-medium text-ink">${idx + 1}. ${g.prompt}</div>
+                    <div class="flex items-center gap-2">
+                        <input type="text" id="mgap-in-${idx}" placeholder="Javobni yozing..." class="flex-1 bg-surface border border-borderwarm rounded-xl px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-terracotta">
+                        <span id="mgap-res-${idx}" class="text-xs font-bold"></span>
+                    </div>
+                </div>
+            `).join('');
+
+            // Murphy Error Fix
+            document.getElementById('murphy-error-list').innerHTML = lesson.errorFix.map((e, idx) => `
+                <div class="p-3.5 rounded-2xl bg-paper border border-borderwarm space-y-2">
+                    <div class="text-xs text-rose-700 font-semibold line-through">${idx + 1}. ${e.wrong}</div>
+                    <input type="text" id="merr-in-${idx}" placeholder="To'g'ri gapni yozing..." class="w-full bg-surface border border-borderwarm rounded-xl px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-terracotta">
+                    <div id="merr-res-${idx}" class="text-[11px] text-muted">Izoh: ${e.hint}</div>
+                </div>
+            `).join('');
+
+            // --- TAB 2: VOCABULARY (YELLOW / GREEN SYSTEM) ---
+            document.getElementById('vocab-heading').textContent = `${day}-dars A1 So'zlari (Sariq / Yashil Yodlash Tizimi)`;
+            renderVocabCards();
+            renderFlashcard();
+
+            // --- TAB 3: READING ---
+            document.getElementById('reading-title').textContent = lesson.reading.title;
+            document.getElementById('reading-text').innerHTML = lesson.reading.paragraphs.map(p => `<p>${p}</p>`).join('');
+            document.getElementById('reading-glossary').innerHTML = lesson.reading.glossary.map(g => `
+                <span class="px-2.5 py-1 rounded-xl bg-subtle border border-borderwarm text-xs font-medium text-ink">${g}</span>
+            `).join('');
+            window.__readingAns = {};
+            document.getElementById('reading-questions').innerHTML = lesson.reading.questions.map((qItem, qIdx) => `
+                <div class="p-3.5 rounded-2xl bg-paper border border-borderwarm space-y-2">
+                    <p class="text-xs sm:text-sm font-bold text-ink">${qIdx + 1}. ${qItem.q}</p>
+                    <div class="space-y-1.5">
+                        ${qItem.opts.map((opt, oIdx) => `
+                            <button type="button" id="rq-${qIdx}-${oIdx}" onclick="selectReadingOpt(${qIdx}, ${oIdx})" class="w-full text-left px-3 py-2 rounded-xl bg-surface border border-borderwarm text-xs font-semibold transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            // --- TAB 4: LISTENING ---
+            document.getElementById('listening-title').textContent = lesson.listening.title;
+            document.getElementById('listening-transcript-en').textContent = lesson.listening.scriptEn;
+            document.getElementById('listening-transcript-uz').textContent = lesson.listening.scriptUz;
+            document.getElementById('listening-transcript-box').classList.add('hidden');
+            window.__listeningAns = {};
+            document.getElementById('listening-questions').innerHTML = lesson.listening.questions.map((qItem, qIdx) => `
+                <div class="p-4 rounded-2xl bg-paper border border-borderwarm space-y-2">
+                    <p class="text-xs sm:text-sm font-bold text-ink">${qIdx + 1}. ${qItem.q}</p>
+                    <div class="space-y-1.5">
+                        ${qItem.opts.map((opt, oIdx) => `
+                            <button type="button" id="lq-${qIdx}-${oIdx}" onclick="selectListeningOpt(${qIdx}, ${oIdx})" class="w-full text-left px-3 py-2 rounded-xl bg-surface border border-borderwarm text-xs font-semibold transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            // --- TAB 5: WRITING ---
+            document.getElementById('writing-prompt-title').textContent = lesson.writing.title;
+            document.getElementById('writing-prompt-desc').textContent = lesson.writing.desc;
+            document.getElementById('writing-model-text').textContent = `"${lesson.writing.model}"`;
+            document.getElementById('writing-keywords').innerHTML = lesson.writing.keywords.map(k => `
+                <span class="px-2.5 py-1 rounded-lg bg-terracotta-soft border border-terracotta-border text-terracotta text-xs font-bold">${k}</span>
+            `).join('');
+            document.getElementById('writing-input').value = state.writingTexts[String(day)] || '';
+            onWritingInput();
+            document.getElementById('writing-feedback-box').classList.add('hidden');
+
+            // --- TAB 6: SPEAKING ---
+            document.getElementById('speaking-cards-list').innerHTML = lesson.speaking.map((sp, idx) => `
+                <div class="p-4 rounded-2xl bg-paper border border-borderwarm space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold text-ink">${idx + 1}. ${sp.q}</span>
+                        <button type="button" onclick="speak('${sp.q.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-surface border border-borderwarm hover:border-terracotta text-xs font-semibold text-ink shrink-0">
+                            <i class="fa-solid fa-volume-high text-terracotta mr-1"></i> Savolni eshitish
+                        </button>
+                    </div>
+                    <div class="p-3 rounded-xl bg-surface border border-borderwarm flex items-center justify-between gap-2">
+                        <span class="text-xs text-muted italic">Namuna: "${sp.sample}"</span>
+                        <button type="button" onclick="speak('${sp.sample.replace(/'/g, "\\'")}')" class="text-xs font-bold text-emerald-700 hover:underline shrink-0">
+                            Javobni eshitish
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            ['g-simple-steps','quick3-container','ten-examples-list','murphy-gap-list','murphy-error-list','vocab-cards-grid','reading-text','reading-questions','listening-questions','speaking-cards-list'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el.innerHTML.trim()) el.innerHTML = '<p class="col-span-full text-sm text-muted">Material keyin qo‘shiladi.</p>';
+            });
+        }
+
+        // =========================================================================
+        // 6. GRAMMAR VIDEO, QUICK-3 QUIZ & MURPHY CHECKERS
+        // =========================================================================
+        function switchVideoSource(lang) {
+            currentVideoLang = lang;
+            const lesson = window.__currentLesson;
+            if (!lesson) return;
+
+            const vid = lang === 'uz' ? lesson.videoUz : lesson.videoEn;
+            const iframe = document.getElementById('lesson-video-iframe');
+            iframe.src = vid.embedId ? `https://www.youtube.com/embed/${vid.embedId}?rel=0` : 'about:blank';
+
+            const btnUz = document.getElementById('vid-btn-uz');
+            const btnEn = document.getElementById('vid-btn-en');
+            const cardUz = document.getElementById('video-uz-card');
+            const cardEn = document.getElementById('video-en-card');
+
+            if (lang === 'uz') {
+                btnUz.classList.add('bg-surface', 'text-ink', 'shadow-2xs');
+                btnUz.classList.remove('text-muted');
+                btnEn.classList.remove('bg-surface', 'text-ink', 'shadow-2xs');
+                btnEn.classList.add('text-muted');
+
+                cardUz.classList.add('border-2', 'border-terracotta', 'bg-terracotta-soft/60');
+                cardUz.classList.remove('border', 'border-borderwarm', 'bg-paper');
+                cardEn.classList.remove('border-2', 'border-terracotta', 'bg-terracotta-soft/60');
+                cardEn.classList.add('border', 'border-borderwarm', 'bg-paper');
+            } else {
+                btnEn.classList.add('bg-surface', 'text-ink', 'shadow-2xs');
+                btnEn.classList.remove('text-muted');
+                btnUz.classList.remove('bg-surface', 'text-ink', 'shadow-2xs');
+                btnUz.classList.add('text-muted');
+
+                cardEn.classList.add('border-2', 'border-terracotta', 'bg-terracotta-soft/60');
+                cardEn.classList.remove('border', 'border-borderwarm', 'bg-paper');
+                cardUz.classList.remove('border-2', 'border-terracotta', 'bg-terracotta-soft/60');
+                cardUz.classList.add('border', 'border-borderwarm', 'bg-paper');
+            }
+        }
+
+        function speakGrammarRule() {
+            const lesson = window.__currentLesson;
+            if (!lesson) return;
+            speak(`${lesson.title}. Formula: ${lesson.formula}`);
+        }
+
+        function playAll10Examples() {
+            const lesson = window.__currentLesson;
+            if (!lesson) return;
+            const joined = lesson.examples10.map(e => e.en).join('. ');
+            speak(joined, 0.88);
+            showToast("10 ta misol ovozli o'qilmoqda...");
+        }
+
+        function selectQuick3Option(qIdx, oIdx) {
+            window.__quick3Answers[qIdx] = oIdx;
+            const qItem = window.__currentLesson.quick3[qIdx];
+            qItem.opts.forEach((_, idx) => {
+                const btn = document.getElementById(`q3-${qIdx}-${idx}`);
+                if (idx === oIdx) {
+                    btn.classList.add('bg-ink', 'text-white', 'border-ink');
+                    btn.classList.remove('bg-surface', 'border-borderwarm');
+                } else {
+                    btn.classList.remove('bg-ink', 'text-white', 'border-ink');
+                    btn.classList.add('bg-surface', 'border-borderwarm');
+                }
+            });
+        }
+
+        function gradeQuick3Quiz() {
+            const lesson = window.__currentLesson;
+            if (Object.keys(window.__quick3Answers).length < 3) {
+                showToast("Iltimos, barcha 3 ta savolni belgilang!");
+                return;
+            }
+            let score = 0;
+            lesson.quick3.forEach((qItem, qIdx) => {
+                const chosen = window.__quick3Answers[qIdx];
+                const expEl = document.getElementById(`q3-exp-${qIdx}`);
+                expEl.classList.remove('hidden');
+
+                qItem.opts.forEach((_, oIdx) => {
+                    const btn = document.getElementById(`q3-${qIdx}-${oIdx}`);
+                    btn.classList.remove('bg-ink', 'text-white', 'border-ink', 'bg-emerald-600', 'bg-rose-600');
+                    if (oIdx === qItem.ans) {
+                        btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+                    } else if (oIdx === chosen) {
+                        btn.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+                    }
+                });
+
+                if (chosen === qItem.ans) {
+                    score++;
+                    expEl.innerHTML = `<strong class="text-emerald-700">To'g'ri!</strong> ${qItem.exp}`;
+                } else {
+                    expEl.innerHTML = `<strong class="text-rose-700">Xato.</strong> ${qItem.exp}`;
+                }
+            });
+
+            state.quick3Scores[String(lesson.day)] = score;
+            saveState();
+            document.getElementById('quick3-badge').textContent = `Natija: ${score} / 3`;
+            showToast(`Kunlik 3 savollik tekshiruv: ${score}/3 ball!`);
+        }
+
+        function checkMurphyGapFill() {
+            const lesson = window.__currentLesson;
+            let right = 0;
+            lesson.gapFill.forEach((g, idx) => {
+                const val = (document.getElementById(`mgap-in-${idx}`).value || '').trim().toLowerCase();
+                const resEl = document.getElementById(`mgap-res-${idx}`);
+                if (!g.answer) {
+                    resEl.textContent = 'Javob kaliti keyin';
+                } else if (val === g.answer.toLowerCase()) {
+                    right++;
+                    resEl.textContent = "✓ To'g'ri";
+                    resEl.className = "text-xs font-bold text-emerald-700";
+                } else {
+                    resEl.textContent = `✗ To'g'risi: ${g.answer}`;
+                    resEl.className = "text-xs font-bold text-rose-700";
+                }
+            });
+            if (lesson.gapFill.some(g => g.answer)) showToast(`1-Mashq natijasi: ${right} / ${lesson.gapFill.length}`);
+        }
+
+        function checkMurphyErrorFix() {
+            const lesson = window.__currentLesson;
+            let right = 0;
+            lesson.errorFix.forEach((e, idx) => {
+                const val = (document.getElementById(`merr-in-${idx}`).value || '').trim().replace(/[.!?]+$/, '').toLowerCase();
+                const target = e.correct.replace(/[.!?]+$/, '').toLowerCase();
+                const resEl = document.getElementById(`merr-res-${idx}`);
+                if (!target) {
+                    resEl.textContent = 'Javob kaliti keyin qo‘shiladi';
+                } else if (val === target) {
+                    right++;
+                    resEl.innerHTML = `<span class="text-emerald-700 font-bold">✓ Ajoyib! To'g'ri tuzatdingiz.</span>`;
+                } else {
+                    resEl.innerHTML = `<span class="text-rose-700 font-bold">✗ To'g'ri varianti:</span> ${e.correct}`;
+                }
+            });
+            if (lesson.errorFix.some(e => e.correct)) showToast(`2-Mashq natijasi: ${right} / ${lesson.errorFix.length}`);
+        }
+
+        // =========================================================================
+        // 7. YELLOW & GREEN VOCABULARY SYSTEM + FLASHCARDS
+        // =========================================================================
+        function setWordColorStatus(wordId, status) {
+            if (state.wordStatus[wordId] === status) {
+                delete state.wordStatus[wordId];
+            } else {
+                state.wordStatus[wordId] = status;
+            }
+            saveState();
+            renderVocabCards();
+            renderFlashcard();
+        }
+
+        function markAllDayWordsGreen() {
+            const lesson = window.__currentLesson;
+            lesson.words.forEach(w => {
+                state.wordStatus[w.id] = 'green';
+            });
+            saveState();
+            renderVocabCards();
+            renderFlashcard();
+            showToast(`${lesson.day}-dars barcha so'zlari Yashil (Yodlandi) qilindi!`);
+        }
+
+        function setVocabFilter(filter) {
+            vocabFilter = filter;
+            ['all', 'yellow', 'green', 'none'].forEach(f => {
+                const btn = document.getElementById(`vfilter-${f}`);
+                if (f === filter) {
+                    btn.classList.add('ring-2', 'ring-ink/30');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-ink/30');
+                }
+            });
+            renderVocabCards();
+        }
+
+        function setVocabMode(mode) {
+            vocabMode = mode;
+            const grid = document.getElementById('vocab-cards-grid');
+            const fcBox = document.getElementById('vocab-flashcard-box');
+            const bCards = document.getElementById('vmode-cards');
+            const bFc = document.getElementById('vmode-flashcard');
+
+            if (mode === 'cards') {
+                grid.classList.remove('hidden');
+                fcBox.classList.add('hidden');
+                bCards.classList.add('bg-ink', 'text-white');
+                bCards.classList.remove('bg-subtle', 'text-ink');
+                bFc.classList.remove('bg-ink', 'text-white');
+                bFc.classList.add('bg-subtle', 'text-ink');
+            } else {
+                grid.classList.add('hidden');
+                fcBox.classList.remove('hidden');
+                bFc.classList.add('bg-ink', 'text-white');
+                bFc.classList.remove('bg-subtle', 'text-ink');
+                bCards.classList.remove('bg-ink', 'text-white');
+                bCards.classList.add('bg-subtle', 'text-ink');
+                renderFlashcard();
+            }
+        }
+
+        function renderVocabCards() {
+            const lesson = window.__currentLesson;
+            const words = lesson.words;
+
+            let yCnt = 0, gCnt = 0, nCnt = 0;
+            words.forEach(w => {
+                const st = state.wordStatus[w.id];
+                if (st === 'yellow') yCnt++;
+                else if (st === 'green') gCnt++;
+                else nCnt++;
+            });
+
+            document.getElementById('cnt-all').textContent = words.length;
+            document.getElementById('cnt-yellow').textContent = yCnt;
+            document.getElementById('cnt-green').textContent = gCnt;
+            document.getElementById('cnt-none').textContent = nCnt;
+
+            const filtered = words.filter(w => {
+                const st = state.wordStatus[w.id] || 'none';
+                return vocabFilter === 'all' || st === vocabFilter;
+            });
+
+            const grid = document.getElementById('vocab-cards-grid');
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full p-8 text-center text-sm text-muted bg-surface border border-borderwarm rounded-3xl">Bu filtr bo'yicha so'zlar topilmadi.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(w => {
+                const st = state.wordStatus[w.id];
+                const cardTheme = st === 'green'
+                    ? 'bg-emerald-50/90 border-emerald-400'
+                    : st === 'yellow'
+                        ? 'bg-amber-50/95 border-amber-400'
+                        : 'bg-surface border-borderwarm';
+
+                const badgeHtml = st === 'green'
+                    ? '<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">🟢 Yodlandi</span>'
+                    : st === 'yellow'
+                        ? '<span class="px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-bold">🟡 Takrorlashda</span>'
+                        : `<span class="px-2 py-0.5 rounded-full bg-subtle text-muted text-[10px] font-bold">${w.pos}</span>`;
+
+                return `
+                    <div class="rounded-3xl p-4 sm:p-5 border-2 ${cardTheme} transition flex flex-col justify-between gap-3 shadow-2xs">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                ${badgeHtml}
+                                <button type="button" onclick="speak('${w.en.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-white/80 hover:bg-ink hover:text-white border border-borderwarm text-xs font-semibold transition flex items-center gap-1">
+                                    <i class="fa-solid fa-volume-high"></i> Audio
+                                </button>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-ink">${w.en}</h3>
+                            <div class="text-xs font-mono text-muted">${w.ipa}</div>
+                            <p class="text-sm font-bold text-terracotta mt-2">${w.uz}</p>
+                            <div class="mt-2.5 p-2.5 rounded-xl bg-white/75 border border-borderwarm/80 text-xs space-y-0.5">
+                                <p class="font-medium text-ink italic">${w.ex || "Misol keyin qo‘shiladi"}</p>
+                                <p class="text-muted text-[11px]">${w.exUz}</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <button type="button" onclick="setWordColorStatus('${w.id}', 'yellow')" class="py-2 px-2.5 rounded-xl text-xs font-bold border transition ${
+                                st === 'yellow'
+                                    ? 'bg-amber-500 text-white border-amber-500 shadow-2xs'
+                                    : 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-200'
+                            }">
+                                🟡 Sariq
+                            </button>
+                            <button type="button" onclick="setWordColorStatus('${w.id}', 'green')" class="py-2 px-2.5 rounded-xl text-xs font-bold border transition ${
+                                st === 'green'
+                                    ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
+                                    : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border-emerald-200'
+                            }">
+                                🟢 Yashil
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderFlashcard() {
+            const words = window.__currentLesson.words;
+            if (!words.length) { ['fc-pos','fc-en','fc-ipa','fc-uz','fc-ex','fc-ex-uz'].forEach(i => document.getElementById(i).textContent = ''); document.getElementById('fc-counter').textContent = '0 / 0'; return; }
+            const w = words[fcIndex % words.length];
+            const st = state.wordStatus[w.id];
+
+            document.getElementById('fc-card-inner').classList.remove('rotate-y-180');
+            document.getElementById('fc-counter').textContent = `${(fcIndex % words.length) + 1} / ${words.length}`;
+            document.getElementById('fc-pos').textContent = w.pos;
+            document.getElementById('fc-en').textContent = w.en;
+            document.getElementById('fc-ipa').textContent = w.ipa;
+            document.getElementById('fc-uz').textContent = w.uz;
+            document.getElementById('fc-ex').textContent = `"${w.ex}"`;
+            document.getElementById('fc-ex-uz').textContent = `"${w.exUz}"`;
+
+            const pill = document.getElementById('fc-status-pill');
+            if (st === 'green') {
+                pill.textContent = '🟢 Yashil (Yodlandi)';
+                pill.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+            } else if (st === 'yellow') {
+                pill.textContent = '🟡 Sariq (Takrorlashda)';
+                pill.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+            } else {
+                pill.textContent = 'Belgilanmagan';
+                pill.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-subtle text-muted';
+            }
+        }
+
+        function flipCard() {
+            document.getElementById('fc-card-inner').classList.toggle('rotate-y-180');
+        }
+
+        function speakCurrentFc() {
+            const words = window.__currentLesson.words;
+            if (words.length) speak(words[fcIndex % words.length].en);
+        }
+
+        function stepFlashcard(delta) {
+            const len = window.__currentLesson.words.length;
+            if (!len) return;
+            fcIndex = (fcIndex + delta + len) % len;
+            renderFlashcard();
+        }
+
+        function setFlashcardWordStatus(status) {
+            const words = window.__currentLesson.words;
+            const w = words[fcIndex % words.length];
+            if (w) setWordColorStatus(w.id, status);
+        }
+
+        // =========================================================================
+        // 8. READING, LISTENING, WRITING & SPEAKING HANDLERS
+        // =========================================================================
+        function speakReadingPassage() {
+            speak(window.__currentLesson.reading.paragraphs.join(' '), 0.9);
+        }
+
+        function selectReadingOpt(qIdx, oIdx) {
+            window.__readingAns[qIdx] = oIdx;
+            const qItem = window.__currentLesson.reading.questions[qIdx];
+            qItem.opts.forEach((_, idx) => {
+                const btn = document.getElementById(`rq-${qIdx}-${idx}`);
+                if (idx === oIdx) {
+                    btn.classList.add('bg-ink', 'text-white');
+                } else {
+                    btn.classList.remove('bg-ink', 'text-white');
+                }
+            });
+        }
+
+        function checkReadingAnswers() {
+            const qs = window.__currentLesson.reading.questions;
+            let right = 0;
+            qs.forEach((qItem, qIdx) => {
+                const chosen = window.__readingAns[qIdx];
+                qItem.opts.forEach((_, oIdx) => {
+                    const btn = document.getElementById(`rq-${qIdx}-${oIdx}`);
+                    btn.classList.remove('bg-ink', 'text-white', 'bg-emerald-600', 'bg-rose-600');
+                    if (oIdx === qItem.ans) btn.classList.add('bg-emerald-600', 'text-white');
+                    else if (oIdx === chosen) btn.classList.add('bg-rose-600', 'text-white');
+                });
+                if (chosen === qItem.ans) right++;
+            });
+            state.completedSkills[`${state.currentDay}_reading`] = true;
+            saveState();
+            showToast(`Reading natijasi: ${right} / ${qs.length}`);
+        }
+
+        function playListeningAudio(rate) {
+            speak(window.__currentLesson.listening.scriptEn, rate);
+        }
+
+        function toggleListeningTranscript() {
+            document.getElementById('listening-transcript-box').classList.toggle('hidden');
+        }
+
+        function selectListeningOpt(qIdx, oIdx) {
+            window.__listeningAns[qIdx] = oIdx;
+            const qItem = window.__currentLesson.listening.questions[qIdx];
+            qItem.opts.forEach((_, idx) => {
+                const btn = document.getElementById(`lq-${qIdx}-${idx}`);
+                if (idx === oIdx) {
+                    btn.classList.add('bg-ink', 'text-white');
+                } else {
+                    btn.classList.remove('bg-ink', 'text-white');
+                }
+            });
+        }
+
+        function checkListeningAnswers() {
+            const qs = window.__currentLesson.listening.questions;
+            let right = 0;
+            qs.forEach((qItem, qIdx) => {
+                const chosen = window.__listeningAns[qIdx];
+                qItem.opts.forEach((_, oIdx) => {
+                    const btn = document.getElementById(`lq-${qIdx}-${oIdx}`);
+                    btn.classList.remove('bg-ink', 'text-white', 'bg-emerald-600', 'bg-rose-600');
+                    if (oIdx === qItem.ans) btn.classList.add('bg-emerald-600', 'text-white');
+                    else if (oIdx === chosen) btn.classList.add('bg-rose-600', 'text-white');
+                });
+                if (chosen === qItem.ans) right++;
+            });
+            state.completedSkills[`${state.currentDay}_listening`] = true;
+            saveState();
+            showToast(`Listening natijasi: ${right} / ${qs.length}`);
+        }
+
+        function onWritingInput() {
+            const text = document.getElementById('writing-input').value.trim();
+            const count = text ? text.split(/\s+/).length : 0;
+            document.getElementById('writing-word-count').textContent = `${count} ta so'z`;
+        }
+
+        function evaluateWriting() {
+            const text = document.getElementById('writing-input').value.trim();
+            const words = text ? text.split(/\s+/) : [];
+            const keywords = window.__currentLesson.writing.keywords;
+            const used = keywords.filter(k => text.toLowerCase().includes(k.toLowerCase()));
+
+            state.writingTexts[String(state.currentDay)] = text;
+            state.completedSkills[`${state.currentDay}_writing`] = words.length >= 10;
+            saveState();
+
+            const fb = document.getElementById('writing-feedback-box');
+            fb.classList.remove('hidden');
+            fb.innerHTML = `
+                <strong>Ustoz tahlili:</strong> Siz <strong>${words.length} ta so'z</strong> yozdingiz va tavsiya etilgan kalit so'zlardan <strong>${used.length}/${keywords.length}</strong> tasini (${used.join(', ') || 'hali ishlatilmagan'}) qo'lladingiz.
+                ${words.length >= 20 ? "Ajoyib hajm! Matningiz saqlandi." : "Yana 1–2 ta sodda gap qo'shsangiz yanada mukammal bo'ladi."}
+            `;
+            showToast("Writing matningiz saqlandi va tahlil qilindi!");
+        }
+
+        // Microphone Voice Recorder
+        async function startVoiceRecording() {
+            try {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    showToast("Qurilmangizda mikrofon yozish imkoniyati topilmadi.");
+                    return;
+                }
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioChunks = [];
+                mediaRecorder = new MediaRecorder(stream);
+                mediaRecorder.ondataavailable = e => {
+                    if (e.data.size > 0) audioChunks.push(e.data);
+                };
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(audioChunks, { type: 'audio/webm' });
+                    const url = URL.createObjectURL(blob);
+                    const player = document.getElementById('rec-audio-player');
+                    player.src = url;
+                    player.classList.remove('hidden');
+                    stream.getTracks().forEach(t => t.stop());
+                };
+                mediaRecorder.start();
+                document.getElementById('rec-status').textContent = "🔴 Ovoz yozilmoqda... Inglizcha gapiring!";
+                document.getElementById('btn-rec-start').disabled = true;
+                document.getElementById('btn-rec-stop').disabled = false;
+                state.completedSkills[`${state.currentDay}_speaking`] = true;
+                saveState();
+            } catch (err) {
+                showToast("Mikrofonga ruxsat berilmadi.");
+            }
+        }
+
+        function stopVoiceRecording() {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+                document.getElementById('rec-status').textContent = "✅ Ovoz yozildi! Pastdan tinglab ko'ring.";
+                document.getElementById('btn-rec-start').disabled = false;
+                document.getElementById('btn-rec-stop').disabled = true;
+            }
+        }
+
+        // =========================================================================
+        // 9. TEACHER REPORT MODAL & COPY
+        // =========================================================================
+        function openReportModal() {
+            const d = state.currentDay;
+            const lesson = window.__currentLesson;
+            const dayWords = lesson.words;
+            const yellowDay = dayWords.filter(w => state.wordStatus[w.id] === 'yellow').length;
+            const greenDay = dayWords.filter(w => state.wordStatus[w.id] === 'green').length;
+            const q3 = state.quick3Scores[String(d)];
+            const writing = (state.writingTexts[String(d)] || '').trim();
+
+            const report = [
+                `📘 A1 USTOZ ISH MAYDONI — ${d}-DARS HISOBOTI`,
+                `• O'quvchi: ${currentUser ? currentUser.name + ' ' + currentUser.surname : ''}`,
+                `• Mavzu: ${lesson.title}`,
+                `• Kunlik 3 savollik tekshiruv: ${q3 !== undefined ? `${q3}/3` : 'Hali ishlanmagan'}`,
+                `• Bugungi so'zlar: 🟢 Yashil (Yodlandi): ${greenDay}/${dayWords.length} | 🟡 Sariq (Takrorlashda): ${yellowDay}/${dayWords.length}`,
+                `• Reading: ${state.completedSkills[`${d}_reading`] ? 'Bajarildi ✓' : 'Kutilmoqda'} | Listening: ${state.completedSkills[`${d}_listening`] ? 'Bajarildi ✓' : 'Kutilmoqda'}`,
+                `• Writing: ${writing ? `"${writing}"` : 'Hali yozilmagan'}`,
+                `Ustoz, ${d}-dars natijamni tekshirib tahlil bering!`
+            ].join('\n');
+
+            document.getElementById('report-textarea').value = report;
+            document.getElementById('report-modal').classList.remove('hidden');
+        }
+
+        function closeReportModal() {
+            document.getElementById('report-modal').classList.add('hidden');
+        }
+
+        function copyTeacherReport() {
+            const box = document.getElementById('report-textarea');
+            box.select();
+            document.execCommand('copy');
+            showToast("Hisobot nusxalandi! Chatga yuboring.");
+        }
+
+        // =========================================================================
+        // 10. INIT
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            initDaySelector();
+            selectDay(state.currentDay || 1);
+            updateHeaderCounts();
+        });
+    </script>
+<div id="login-box" class="fixed inset-0 z-[60] bg-paper flex items-center justify-center p-4">
+<form id="login-form" class="bg-surface border border-borderwarm rounded-3xl w-full max-w-sm p-6 space-y-3">
+<h2 class="font-serif text-2xl font-bold text-ink">Kirish</h2>
+<input id="l-name" required minlength="2" maxlength="40" placeholder="Ism" class="w-full bg-paper border border-borderwarm rounded-xl px-3 py-2.5 text-sm">
+<input id="l-surname" required minlength="2" maxlength="40" placeholder="Familiya" class="w-full bg-paper border border-borderwarm rounded-xl px-3 py-2.5 text-sm">
+<input id="l-phone" required type="tel" placeholder="+998 90 123 45 67" class="w-full bg-paper border border-borderwarm rounded-xl px-3 py-2.5 text-sm">
+<p class="text-xs text-muted">Ism, familiya va raqamingiz kurs ustoziga yuboriladi.</p>
+<p id="l-msg" class="text-xs font-bold text-terracotta"></p>
+<button id="l-btn" class="w-full py-2.5 rounded-xl bg-terracotta text-white text-sm font-bold">Kirish</button>
+</form></div>
+<script>
+// Google Apps Script "Web app" havolasini shu yerga qo'ying
+const LOGIN_URL = '';
+const USER_KEY = 'a1_user';
+let currentUser = null;
+try { currentUser = JSON.parse(localStorage.getItem(USER_KEY)); } catch (e) {}
+const loginBox = document.getElementById('login-box');
+if (currentUser) loginBox.classList.add('hidden');
+document.getElementById('login-form').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const val = id => document.getElementById(id).value.trim();
+    const msg = document.getElementById('l-msg'), btn = document.getElementById('l-btn');
+    const user = { name: val('l-name'), surname: val('l-surname'), phone: val('l-phone').replace(/\D/g, '') };
+    if (user.phone.length === 9) user.phone = '998' + user.phone;
+    if (!/^998\d{9}$/.test(user.phone)) { msg.textContent = "Raqamni to'liq yozing."; return; }
+    btn.disabled = true; msg.textContent = 'Tekshirilmoqda...';
+    try {
+        if (LOGIN_URL) {
+            const res = await (await fetch(LOGIN_URL, { method: 'POST', body: JSON.stringify(user) })).json();
+            if (!res.ok) { msg.textContent = res.message; btn.disabled = false; return; }
+        }
+        currentUser = user;
+        try { localStorage.setItem(USER_KEY, JSON.stringify(user)); } catch (e) {}
+        loginBox.classList.add('hidden');
+    } catch (e) {
+        msg.textContent = "Ulanib bo'lmadi. Internetni tekshirib, qayta urining.";
+        btn.disabled = false;
+    }
+});
+</script>
+</body>
+</html>
